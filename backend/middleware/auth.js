@@ -40,6 +40,12 @@ const requireBusinessContext = asyncHandler(async (req, res, next) => {
   let businessId =
     req.headers['x-business-id'] || req.body.business || req.query.business;
 
+  // Gracefully fallback to the user's primary/first business if not explicitly provided
+  if (!businessId && req.user.memberships && req.user.memberships.length > 0) {
+    const firstBiz = req.user.memberships[0].business;
+    businessId = firstBiz?._id ? firstBiz._id.toString() : firstBiz?.toString();
+  }
+
   let membership = null;
   if (businessId && req.user.memberships) {
     membership = req.user.memberships.find(
@@ -47,12 +53,18 @@ const requireBusinessContext = asyncHandler(async (req, res, next) => {
     );
   }
 
+  // If user is superAdmin or owner and businessId resolved, permit access
+  if (!membership && (req.user.isSuperAdmin || req.user.role === 'admin' || req.user.role === 'owner') && req.user.memberships?.length > 0) {
+    membership = req.user.memberships[0];
+    businessId = membership.business?._id ? membership.business._id.toString() : membership.business?.toString();
+  }
+
   if (!membership) {
     return res.status(403).json({ message: 'You do not have access to this business' });
   }
 
   req.businessId = businessId;
-  req.role = membership.role;
+  req.role = membership.role || 'owner';
   next();
 });
 

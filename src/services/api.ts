@@ -41,14 +41,33 @@ class ApiService {
     }
   }
 
+  private async getActiveBusinessId(): Promise<string | null> {
+    try {
+      const userStr = await AsyncStorage.getItem('@neuroviax_user');
+      if (userStr) {
+        const u = JSON.parse(userStr);
+        return u.businessId || u.business?._id || u.memberships?.[0]?.business?._id || u.memberships?.[0]?.business || null;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
   async fetchWithFallback<T>(endpoint: string, fallbackData: T): Promise<T> {
     try {
-      const token = await this.getAuthToken();
+      const [token, businessId] = await Promise.all([
+        this.getAuthToken(),
+        this.getActiveBusinessId(),
+      ]);
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
       };
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
+      }
+      if (businessId) {
+        headers['x-business-id'] = businessId;
       }
 
       const controller = new AbortController();
