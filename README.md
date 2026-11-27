@@ -19,7 +19,8 @@ Neuroviax-App/
 │   ├── navigation/            # RootNavigator & MainTabNavigator
 │   └── screens/
 │       ├── SplashScreen.tsx             # Animated Neural Splash Screen
-│       ├── OnboardingScreen.tsx         # 3-Slide Interactive Carousel + Demo Mode
+│       ├── WelcomeScreen.tsx            # Executive Welcome Cockpit Entry
+│       ├── OnboardingScreen.tsx         # 3-Slide Interactive Carousel (BI, AI Automation, Management)
 │       ├── auth/
 │       │   ├── LoginScreen.tsx          # Login + Quick Demo Credentials Fill
 │       │   ├── RegisterScreen.tsx       # Enterprise Account Registration

@@ -11,13 +11,18 @@ import { colors } from '../../theme/colors';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { showAlert } from '../../utils/alert';
+import { api } from '../../services/api';
 
-export const ResetPasswordScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+export const ResetPasswordScreen: React.FC<{ route: any; navigation: any }> = ({
+  route,
+  navigation,
+}) => {
+  const { email, resetToken } = route.params || {};
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleReset = () => {
+  const handleReset = async () => {
     if (!newPassword || newPassword.length < 8) {
       showAlert('Password Length', 'Password must be at least 8 characters.');
       return;
@@ -26,14 +31,23 @@ export const ResetPasswordScreen: React.FC<{ navigation: any }> = ({ navigation 
       showAlert('Mismatch', 'Passwords do not match.');
       return;
     }
+    if (!email || !resetToken) {
+      showAlert('Session Expired', 'Please restart the password recovery flow.');
+      navigation.navigate('ForgotPassword');
+      return;
+    }
 
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      showAlert('Success', 'Password has been updated successfully. Please sign in.', [
+    try {
+      const res = await api.resetPassword(email, resetToken, newPassword);
+      showAlert('Success', res.message || 'Password has been updated successfully. Please sign in.', [
         { text: 'OK', onPress: () => navigation.navigate('Login') },
       ]);
-    }, 1000);
+    } catch (err: any) {
+      showAlert('Reset Failed', err?.message || 'Could not update password.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

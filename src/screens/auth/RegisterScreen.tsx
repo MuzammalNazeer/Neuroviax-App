@@ -42,17 +42,10 @@ const GOOGLE_ACCOUNTS = [
     badge: 'Enterprise Cockpit',
     bg: '#047857',
   },
-  {
-    name: 'Demo Store Owner',
-    email: 'demo@neuroviax.ai',
-    initials: 'DO',
-    badge: 'Store Demo',
-    bg: '#0284c7',
-  },
 ];
 
 export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
-  const { register, loginWithGoogle } = useAuth();
+  const { sendRegisterOtp, loginWithGoogle } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [businessName, setBusinessName] = useState('');
@@ -129,6 +122,14 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
     }
 
     setLoading(true);
+    const otpRes = await sendRegisterOtp(name, email);
+    setLoading(false);
+
+    if (!otpRes.success) {
+      showAlert('Notice', otpRes.error || 'Could not dispatch verification code.');
+      return;
+    }
+
     // Send to OTP verification
     navigation.navigate('VerifyOTP', {
       name,
@@ -136,7 +137,6 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
       businessName,
       password,
     });
-    setLoading(false);
   };
 
   return (

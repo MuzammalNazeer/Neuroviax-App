@@ -15,6 +15,7 @@ import { useAuth } from '../context/AuthContext';
 
 interface Slide {
   id: string;
+  category: string;
   icon: keyof typeof Ionicons.glyphMap;
   title: string;
   highlight: string;
@@ -25,29 +26,32 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     id: '1',
-    icon: 'git-network',
-    title: 'Autonomous Business',
-    highlight: 'Optimization',
+    category: 'BUSINESS INTELLIGENCE',
+    icon: 'analytics',
+    title: 'Business',
+    highlight: 'Intelligence',
     description:
-      'Self-regulating ERP loops that detect inventory drops, predict demand spikes, and automate procurement decisions in real-time.',
+      'Real-time predictive telemetry, multi-modal executive analytics, demand forecasts, and autonomous anomaly explanations.',
     accentColor: colors.primary,
   },
   {
     id: '2',
-    icon: 'chatbubbles',
-    title: 'Executive AI Copilot',
-    highlight: 'At Your Fingertips',
+    category: 'AI AUTOMATION',
+    icon: 'hardware-chip',
+    title: 'AI',
+    highlight: 'Automation',
     description:
-      'Instant multi-modal intelligence for sales forecasts, anomaly explanations, and strategic executive recommendations.',
+      'Self-regulating neural ERP loops that detect inventory drops, predict stockouts, and automate procurement decisions in real-time.',
     accentColor: colors.secondaryLight,
   },
   {
     id: '3',
-    icon: 'shield-checkmark',
-    title: 'Full Stack ERP',
-    highlight: 'Unified Operations',
+    category: 'BUSINESS MANAGEMENT',
+    icon: 'briefcase',
+    title: 'Business',
+    highlight: 'Management',
     description:
-      'From live inventory & multi-channel orders to cash flow forecasting and supplier logistics—all in one high-performance mobile app.',
+      'Full-spectrum operations covering live inventory, multi-channel order orchestration, cash flow runway, and vendor logistics.',
     accentColor: '#f59e0b',
   },
 ];
@@ -56,7 +60,6 @@ export const OnboardingScreen: React.FC<{ navigation: any }> = ({ navigation }) 
   const { width } = useWindowDimensions();
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
-  const { login } = useAuth();
 
   const scrollToSlide = (index: number) => {
     if (index >= 0 && index < SLIDES.length) {
@@ -79,17 +82,12 @@ export const OnboardingScreen: React.FC<{ navigation: any }> = ({ navigation }) 
     if (currentIndex < SLIDES.length - 1) {
       scrollToSlide(currentIndex + 1);
     } else {
-      navigation.replace('Login');
+      navigation.replace('OnboardingComplete');
     }
   };
 
   const handleSkip = () => {
     navigation.replace('Login');
-  };
-
-  const handleDemoQuickAccess = async () => {
-    await login('admin@neuroviax.ai', 'password123');
-    navigation.replace('MainTabs');
   };
 
   return (
@@ -102,11 +100,6 @@ export const OnboardingScreen: React.FC<{ navigation: any }> = ({ navigation }) 
         </View>
 
         <View style={styles.topRightActions}>
-          <TouchableOpacity onPress={handleDemoQuickAccess} style={styles.demoBtn} activeOpacity={0.8}>
-            <Ionicons name="flash" size={13} color={colors.primary} style={{ marginRight: 4 }} />
-            <Text style={styles.demoBtnText}>Demo Mode</Text>
-          </TouchableOpacity>
-
           <TouchableOpacity onPress={handleSkip} style={styles.topSkipBtn} activeOpacity={0.7}>
             <Text style={styles.topSkipText}>Skip</Text>
             <Ionicons name="chevron-forward" size={14} color={colors.textSecondary} />
@@ -148,6 +141,10 @@ export const OnboardingScreen: React.FC<{ navigation: any }> = ({ navigation }) 
                 <View style={[styles.iconInner, { backgroundColor: `${item.accentColor}20` }]}>
                   <Ionicons name={item.icon} size={64} color={item.accentColor} />
                 </View>
+              </View>
+
+              <View style={[styles.categoryPill, { backgroundColor: `${item.accentColor}18`, borderColor: `${item.accentColor}40` }]}>
+                <Text style={[styles.categoryText, { color: item.accentColor }]}>{item.category}</Text>
               </View>
 
               <Text style={styles.title}>
@@ -309,6 +306,18 @@ const styles = StyleSheet.create({
     borderRadius: 55,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  categoryPill: {
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    borderRadius: 16,
+    borderWidth: 1,
+    marginBottom: 12,
+  },
+  categoryText: {
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.2,
   },
   title: {
     fontSize: 26,

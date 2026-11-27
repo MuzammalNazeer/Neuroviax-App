@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -12,17 +12,20 @@ import { colors } from '../../theme/colors';
 import { Button } from '../../components/Button';
 import { useAuth } from '../../context/AuthContext';
 import { showAlert } from '../../utils/alert';
+import { api } from '../../services/api';
 
 export const VerifyOTPScreen: React.FC<{ route: any; navigation: any }> = ({
   route,
   navigation,
 }) => {
-  const { register } = useAuth();
-  const { name, email, businessName, password, mode } = route.params || {};
+  const { register, sendRegisterOtp } = useAuth();
+  const { name, email, businessName, password, mode, devOtp } = route.params || {};
 
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [timer, setTimer] = useState(60);
   const [loading, setLoading] = useState(false);
+  const [devCodeHint, setDevCodeHint] = useState<string | undefined>(devOtp);
+  const inputRefs = useRef<any[]>([]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -32,9 +35,40 @@ export const VerifyOTPScreen: React.FC<{ route: any; navigation: any }> = ({
   }, []);
 
   const handleOtpChange = (value: string, index: number) => {
+    const clean = value.replace(/[^0-9]/g, '');
     const updated = [...otp];
-    updated[index] = value;
+    updated[index] = clean.slice(-1);
     setOtp(updated);
+
+    if (clean && index < 5) {
+      inputRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleKeyPress = (e: any, index: number) => {
+    if (e.nativeEvent.key === 'Backspace' && !otp[index] && index > 0) {
+      inputRefs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleResend = async () => {
+    setTimer(60);
+    try {
+      if (mode === 'forgot' && email) {
+        const res = await api.forgotPassword(email);
+        if (res?._devOTP) setDevCodeHint(res._devOTP);
+        showAlert('Code Sent', 'A new 6-digit recovery code has been sent.');
+      } else if (email) {
+        const res = await sendRegisterOtp(name || 'User', email);
+        if (res.success) {
+          showAlert('Code Sent', 'A new 6-digit verification code has been sent.');
+        } else {
+          showAlert('Notice', res.error || 'Could not resend code.');
+        }
+      }
+    } catch (err: any) {
+      showAlert('Resend Failed', err?.message || 'Could not resend verification code.');
+    }
   };
 
   const handleVerify = async () => {
@@ -46,22 +80,32 @@ export const VerifyOTPScreen: React.FC<{ route: any; navigation: any }> = ({
 
     setLoading(true);
     if (mode === 'forgot') {
-      setLoading(false);
-      navigation.navigate('ResetPassword', { email });
+      try {
+        const res = await api.verifyResetOtp(email || '', code);
+        setLoading(false);
+        navigation.navigate('ResetPassword', {
+          email,
+          resetToken: res.resetToken,
+        });
+      } catch (err: any) {
+        setLoading(false);
+        showAlert('Verification Failed', err?.message || 'Invalid or expired OTP code.');
+      }
       return;
     }
 
-    // Register flow
+    // Register flow with real 6-digit OTP
     const res = await register(
       name || 'New Enterprise User',
       email || 'user@enterprise.com',
       businessName || 'Neuroviax Tenant',
-      password || 'securePass123'
+      password || 'securePass123',
+      code
     );
     setLoading(false);
 
     if (res.success) {
-      navigation.replace('MainTabs');
+      navigation.replace('AccountVerification');
     } else {
       showAlert('Verification Failed', res.error || 'Invalid code');
     }
@@ -85,6 +129,11 @@ export const VerifyOTPScreen: React.FC<{ route: any; navigation: any }> = ({
               {email || 'your email'}
             </Text>
           </Text>
+          {devCodeHint ? (
+            <Text style={{ color: colors.primaryLight, fontSize: 12, marginTop: 8, fontWeight: '700' }}>
+              Dev OTP Code: {devCodeHint}
+            </Text>
+          ) : null}
         </View>
 
         {/* 6 Digit Input Boxes */}
@@ -92,8 +141,10 @@ export const VerifyOTPScreen: React.FC<{ route: any; navigation: any }> = ({
           {otp.map((digit, idx) => (
             <TextInput
               key={idx}
+              ref={(ref) => { inputRefs.current[idx] = ref; }}
               value={digit}
-              onChangeText={(v) => handleOtpChange(v.slice(-1), idx)}
+              onChangeText={(v) => handleOtpChange(v, idx)}
+              onKeyPress={(e) => handleKeyPress(e, idx)}
               keyboardType="number-pad"
               maxLength={1}
               style={[
@@ -112,7 +163,7 @@ export const VerifyOTPScreen: React.FC<{ route: any; navigation: any }> = ({
               Resend code in <Text style={{ color: colors.primary }}>00:{timer < 10 ? `0${timer}` : timer}</Text>
             </Text>
           ) : (
-            <TouchableOpacity onPress={() => setTimer(60)}>
+            <TouchableOpacity onPress={handleResend}>
               <Text style={styles.resendText}>Resend Verification Code</Text>
             </TouchableOpacity>
           )}

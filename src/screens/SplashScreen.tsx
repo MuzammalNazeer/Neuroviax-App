@@ -21,7 +21,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
   const maxBarWidth = Math.min(width * 0.7, 300);
   const { isAuthenticated, isLoading } = useAuth();
   const [statusText, setStatusText] = useState('Initializing AI Neural Engine...');
-  
+
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const rotateAnim = useRef(new Animated.Value(0)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -77,7 +77,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
       if (isAuthenticated) {
         navigation.replace('MainTabs');
       } else {
-        navigation.replace('Onboarding');
+        navigation.replace('Welcome');
       }
     }, 2600);
 

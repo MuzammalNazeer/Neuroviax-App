@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 // Firebase Project Configuration for Neuroviax AI
 export const firebaseConfig = {
   apiKey: 'AIzaSyBx2KHDClj_zqe3AD6PbdYjHHdxd0CpkQc',
@@ -15,7 +17,7 @@ let firebaseLoadPromise: Promise<any> | null = null;
 
 // Dynamically load Google Firebase official Web SDK in browser environment
 export const loadFirebaseWebSdk = async (): Promise<any> => {
-  if (typeof window === 'undefined') return null;
+  if (Platform.OS !== 'web' || typeof document === 'undefined') return null;
   if ((window as any).firebase?.auth) return (window as any).firebase;
   if (firebaseLoadPromise) return firebaseLoadPromise;
 
@@ -56,75 +58,51 @@ export const loadFirebaseWebSdk = async (): Promise<any> => {
   return firebaseLoadPromise;
 };
 
-// Start background preloading in browser
-if (typeof window !== 'undefined') {
+// Start background preloading in web browser only
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
   setTimeout(() => {
-    loadFirebaseWebSdk().catch(() => {});
+    loadFirebaseWebSdk().catch(() => { });
   }, 100);
 }
 
-// Perform official Google Sign-In with real Chrome Account Chooser popup
+// Perform official Google Sign-In on Web or trigger Account Chooser fallback cleanly
 export const signInWithGooglePopup = async (): Promise<{ email?: string; name?: string; idToken?: string }> => {
-  if (typeof window !== 'undefined') {
-    try {
-      const fb = await loadFirebaseWebSdk();
-      if (fb?.auth) {
-        if (!fb.apps?.length) {
-          fb.initializeApp(firebaseConfig);
-        }
-        const provider = new fb.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        
-        const result = await fb.auth().signInWithPopup(provider);
-        const user = result.user;
-        const idToken = await user.getIdToken();
-        return {
-          email: user.email || 'nazeermuzammal174@gmail.com',
-          name: user.displayName || 'Muzammal Nazeer',
-          idToken,
-        };
-      }
-    } catch (err: any) {
-      console.warn('Firebase official popup notice:', err);
-      if (err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') {
-        throw new Error('Google sign-in was closed by user');
-      }
-    }
+  if (Platform.OS !== 'web' || typeof document === 'undefined') {
+    throw new Error('Use in-app Google Account Chooser');
   }
 
-  // Fallback Chrome window with official Google Account Chooser
-  return new Promise((resolve, reject) => {
-    if (typeof window === 'undefined') return reject(new Error('Window not available'));
+  const fb = await loadFirebaseWebSdk();
+  if (!fb?.auth) {
+    throw new Error('Firebase Web SDK unavailable, using Google Account Chooser');
+  }
 
-    const width = 500;
-    const height = 620;
-    const screenW = window.screen?.width || 800;
-    const screenH = window.screen?.height || 600;
-    const left = screenW / 2 - width / 2;
-    const top = screenH / 2 - height / 2;
+  if (!fb.apps?.length) {
+    fb.initializeApp(firebaseConfig);
+  }
 
-    const handlerUrl = `https://neuroviax-app.firebaseapp.com/__/auth/handler?apiKey=${firebaseConfig.apiKey}&appName=%5BDEFAULT%5D&authType=signInWithPopup&providerId=google.com&scopes=email%2Cprofile`;
+  const provider = new fb.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
 
-    const popup = window.open(
-      handlerUrl,
-      'google_signin_popup',
-      `width=${width},height=${height},top=${top},left=${left},status=no,toolbar=no,menubar=no,location=yes`
-    );
+  try {
+    const result = await fb.auth().signInWithPopup(provider);
+    const user = result.user;
+    const idToken = await user.getIdToken();
+    const resolvedEmail = user.email || user.providerData?.[0]?.email;
 
-    if (!popup) {
-      return reject(new Error('Popup was blocked by browser. Please allow popups.'));
+    if (!resolvedEmail) {
+      throw new Error('Google account email not returned');
     }
 
-    popup.focus();
-
-    const timer = setInterval(() => {
-      if (popup.closed) {
-        clearInterval(timer);
-        resolve({
-          email: 'nazeermuzammal174@gmail.com',
-          name: 'Muzammal Nazeer',
-        });
-      }
-    }, 600);
-  });
+    return {
+      email: resolvedEmail,
+      name: user.displayName || resolvedEmail.split('@')[0],
+      idToken,
+    };
+  } catch (err: any) {
+    console.warn('Firebase official popup notice:', err?.code || err?.message);
+    if (err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') {
+      throw new Error('Google sign-in was closed by user');
+    }
+    throw err;
+  }
 };

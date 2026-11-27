@@ -92,27 +92,153 @@ class ApiService {
   }
 
   async getDashboardKPIs() {
-    return this.fetchWithFallback('/reports/dashboard-kpis', MOCK_KPIS);
+    const res: any = await this.fetchWithFallback('/reports/dashboard-kpis', MOCK_KPIS);
+    if (res && typeof res.revenue === 'number' && typeof res.netCashFlow === 'number') {
+      return res;
+    }
+    return MOCK_KPIS;
   }
 
   async getOrders() {
-    return this.fetchWithFallback('/orders', MOCK_ORDERS);
+    const res: any = await this.fetchWithFallback('/orders', MOCK_ORDERS);
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.orders)) return res.orders;
+    return MOCK_ORDERS;
   }
 
   async getProducts() {
-    return this.fetchWithFallback('/products', MOCK_PRODUCTS);
+    const res: any = await this.fetchWithFallback('/products', MOCK_PRODUCTS);
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.products)) return res.products;
+    return MOCK_PRODUCTS;
   }
 
   async getCustomers() {
-    return this.fetchWithFallback('/customers', MOCK_CUSTOMERS);
+    const res: any = await this.fetchWithFallback('/customers', MOCK_CUSTOMERS);
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.customers)) return res.customers;
+    return MOCK_CUSTOMERS;
   }
 
   async getExpenses() {
-    return this.fetchWithFallback('/expenses', MOCK_EXPENSES);
+    const res: any = await this.fetchWithFallback('/expenses', MOCK_EXPENSES);
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.expenses)) return res.expenses;
+    return MOCK_EXPENSES;
   }
 
   async getAssistants() {
-    return this.fetchWithFallback('/ai/assistants', MOCK_AI_ASSISTANTS);
+    const res: any = await this.fetchWithFallback('/ai/assistants', MOCK_AI_ASSISTANTS);
+    if (Array.isArray(res)) return res;
+    if (res && Array.isArray(res.assistants)) return res.assistants;
+    return MOCK_AI_ASSISTANTS;
+  }
+
+  async login(email: string, pass: string) {
+    const res = await fetch(`${this.baseUrl}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim().toLowerCase(), password: pass }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      return data;
+    }
+    throw new Error(data.message || 'Invalid email or password');
+  }
+
+  async sendRegisterOtp(name: string, email: string) {
+    const res = await fetch(`${this.baseUrl}/auth/register-send-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name.trim(), email: email.trim().toLowerCase() }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      return data;
+    }
+    throw new Error(data.message || 'Could not send verification OTP');
+  }
+
+  async register(name: string, email: string, businessName: string, pass: string, otp: string) {
+    const res = await fetch(`${this.baseUrl}/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        businessName: businessName.trim(),
+        password: pass,
+        otp: otp.trim(),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      return data;
+    }
+    throw new Error(data.message || 'Registration failed');
+  }
+
+  async forgotPassword(email: string) {
+    const res = await fetch(`${this.baseUrl}/auth/forgot-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim().toLowerCase() }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      return data;
+    }
+    throw new Error(data.message || 'Could not send recovery code');
+  }
+
+  async verifyResetOtp(email: string, otp: string) {
+    const res = await fetch(`${this.baseUrl}/auth/verify-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim().toLowerCase(), otp: otp.trim() }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      return data;
+    }
+    throw new Error(data.message || 'Invalid or expired OTP code');
+  }
+
+  async resetPassword(email: string, resetToken: string, newPassword: string) {
+    const res = await fetch(`${this.baseUrl}/auth/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email.trim().toLowerCase(),
+        resetToken,
+        newPassword,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      return data;
+    }
+    throw new Error(data.message || 'Password reset failed');
+  }
+
+  async getAdminStats() {
+    return this.fetchWithFallback('/admin/stats', {
+      totalUsers: 0,
+      totalBusinesses: 0,
+      totalOrders: 0,
+      totalProducts: 0,
+      activeAccounts: 0,
+      grossVolume: 0,
+    });
+  }
+
+  async getAdminUsers() {
+    return this.fetchWithFallback<any[]>('/admin/users', []);
+  }
+
+  async getAdminBusinesses() {
+    return this.fetchWithFallback<any[]>('/admin/businesses', []);
   }
 
   async googleLogin(payload: { email: string; name?: string; googleId?: string; idToken?: string }) {

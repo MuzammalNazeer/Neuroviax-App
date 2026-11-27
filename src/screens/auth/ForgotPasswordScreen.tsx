@@ -11,21 +11,30 @@ import { colors } from '../../theme/colors';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { showAlert } from '../../utils/alert';
+import { api } from '../../services/api';
 
 export const ForgotPasswordScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSendCode = () => {
+  const handleSendCode = async () => {
     if (!email.trim()) {
       showAlert('Required', 'Please enter your corporate email address.');
       return;
     }
     setLoading(true);
-    setTimeout(() => {
+    try {
+      const res = await api.forgotPassword(email);
+      navigation.navigate('VerifyOTP', {
+        email: email.trim().toLowerCase(),
+        mode: 'forgot',
+        devOtp: res?._devOTP,
+      });
+    } catch (err: any) {
+      showAlert('Recovery Error', err?.message || 'Could not send recovery code.');
+    } finally {
       setLoading(false);
-      navigation.navigate('VerifyOTP', { email, mode: 'forgot' });
-    }, 800);
+    }
   };
 
   return (

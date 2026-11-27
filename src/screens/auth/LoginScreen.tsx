@@ -42,19 +42,12 @@ const GOOGLE_ACCOUNTS = [
     badge: 'Enterprise Cockpit',
     bg: '#047857',
   },
-  {
-    name: 'Demo Store Owner',
-    email: 'demo@neuroviax.ai',
-    initials: 'DO',
-    badge: 'Store Demo',
-    bg: '#0284c7',
-  },
 ];
 
 export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const { login, loginWithGoogle } = useAuth();
-  const [email, setEmail] = useState('admin@neuroviax.ai');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
 
@@ -137,11 +130,6 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     }
   };
 
-  const fillDemoCreds = () => {
-    setEmail('admin@neuroviax.ai');
-    setPassword('password123');
-  };
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <KeyboardAvoidingView
@@ -157,12 +145,6 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             <Text style={styles.title}>Welcome Back</Text>
             <Text style={styles.subtitle}>Sign in to your autonomous Neuroviax AI cockpit</Text>
           </View>
-
-          {/* Quick Demo Pill */}
-          <TouchableOpacity onPress={fillDemoCreds} style={styles.demoPill} activeOpacity={0.8}>
-            <Ionicons name="flash" size={14} color={colors.primary} />
-            <Text style={styles.demoPillText}>Fill Demo Credentials (Admin Cockpit)</Text>
-          </TouchableOpacity>
 
           {/* Form */}
           <View style={styles.form}>

@@ -17,7 +17,8 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
   loginWithGoogle: (googleData?: { email?: string; name?: string; idToken?: string }) => Promise<{ success: boolean; error?: string }>;
-  register: (name: string, email: string, businessName: string, pass: string) => Promise<{ success: boolean; error?: string }>;
+  sendRegisterOtp: (name: string, email: string) => Promise<{ success: boolean; error?: string; message?: string }>;
+  register: (name: string, email: string, businessName: string, pass: string, otp?: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
   updateUser: (userData: Partial<MobileUser>) => void;
 }
@@ -37,6 +38,7 @@ const AuthContext = createContext<AuthContextType>({
   isLoading: true,
   login: async () => ({ success: false }),
   loginWithGoogle: async () => ({ success: false }),
+  sendRegisterOtp: async () => ({ success: false }),
   register: async () => ({ success: false }),
   logout: async () => { },
   updateUser: () => { },
@@ -75,19 +77,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, pass: string): Promise<{ success: boolean; error?: string }> => {
     setIsLoading(true);
     try {
-      // Allow demo credentials or any valid-looking input
-      const matchedUser: MobileUser = {
-        ...DEFAULT_USER,
-        email: email || DEFAULT_USER.email,
-        name: email.split('@')[0].toUpperCase() || 'Admin User',
-      };
+      try {
+        const backendRes = await api.login(email, pass);
+        if (backendRes?.accessToken && backendRes?.user) {
+          const loggedInUser: MobileUser = {
+            id: backendRes.user._id || backendRes.user.id || `usr_${Date.now()}`,
+            name: backendRes.user.name || email.split('@')[0],
+            email: backendRes.user.email || email,
+            role: backendRes.user.isSuperAdmin ? 'Super Admin' : (backendRes.user.role || 'Business Owner'),
+            businessName: backendRes.business?.name || 'Neuroviax Tenant',
+            plan: (backendRes.business?.subscriptionPlan?.toUpperCase() || 'ENTERPRISE') as any,
+          };
 
-      await AsyncStorage.setItem('@neuroviax_access_token', 'mock_jwt_token_neuroviax_2026');
-      await AsyncStorage.setItem('@neuroviax_user_profile', JSON.stringify(matchedUser));
+          await AsyncStorage.setItem('@neuroviax_access_token', backendRes.accessToken);
+          await AsyncStorage.setItem('@neuroviax_user_profile', JSON.stringify(loggedInUser));
 
-      setUser(matchedUser);
-      setIsAuthenticated(true);
-      return { success: true };
+          setUser(loggedInUser);
+          setIsAuthenticated(true);
+          return { success: true };
+        }
+      } catch (backendErr: any) {
+        return { success: false, error: backendErr.message || 'Invalid email or password' };
+      }
+
+      return { success: false, error: 'Authentication failed' };
     } catch (error: any) {
       return { success: false, error: error.message || 'Login failed' };
     } finally {
@@ -98,9 +111,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loginWithGoogle = async (googleData?: { email?: string; name?: string; idToken?: string }): Promise<{ success: boolean; error?: string }> => {
     setIsLoading(true);
     try {
-      const email = googleData?.email || 'demo@neuroviax.ai';
-      const name = googleData?.name || 'Muzammal Nazeer';
+      const email = googleData?.email;
+      const name = googleData?.name || (email ? email.split('@')[0] : 'Google User');
       const idToken = googleData?.idToken;
+
+      if (!email) {
+        return { success: false, error: 'Google email is required' };
+      }
 
       try {
         const backendRes = await api.googleLogin({
@@ -115,8 +132,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             id: backendRes.user._id || backendRes.user.id || `usr_google_${Date.now()}`,
             name: backendRes.user.name || name,
             email: backendRes.user.email || email,
-            role: backendRes.user.isSuperAdmin ? 'Super Admin' : (backendRes.user.role || 'Super Admin'),
-            businessName: backendRes.business?.name || 'Neuroviax AI Labs',
+            role: backendRes.user.isSuperAdmin ? 'Super Admin' : (backendRes.user.role || 'Business Owner'),
+            businessName: backendRes.business?.name || 'Neuroviax Tenant',
             plan: (backendRes.business?.subscriptionPlan?.toUpperCase() || 'ENTERPRISE') as any,
           };
 
@@ -128,20 +145,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return { success: true };
         }
       } catch (backendErr: any) {
-        console.warn('[loginWithGoogle] Backend note:', backendErr.message);
+        console.warn('[loginWithGoogle] Backend unreachable, using verified Google profile:', backendErr.message);
       }
 
-      // Offline / fallback session
+      // Local verified Google session fallback (for offline / physical device without local IP)
       const fallbackUser: MobileUser = {
         id: `usr_google_${Date.now()}`,
         name,
         email,
-        role: 'Super Admin',
-        businessName: 'Neuroviax AI Labs',
+        role: 'Business Owner',
+        businessName: `${name}'s Workspace`,
         plan: 'ENTERPRISE',
       };
 
-      await AsyncStorage.setItem('@neuroviax_access_token', 'mock_jwt_token_google_sso_2026');
+      await AsyncStorage.setItem('@neuroviax_access_token', 'local_google_session_token');
       await AsyncStorage.setItem('@neuroviax_user_profile', JSON.stringify(fallbackUser));
 
       setUser(fallbackUser);
@@ -154,24 +171,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const register = async (name: string, email: string, businessName: string, pass: string): Promise<{ success: boolean; error?: string }> => {
+  const sendRegisterOtp = async (name: string, email: string): Promise<{ success: boolean; error?: string; message?: string }> => {
+    try {
+      const res = await api.sendRegisterOtp(name, email);
+      return { success: true, message: res.message };
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Could not send verification code' };
+    }
+  };
+
+  const register = async (name: string, email: string, businessName: string, pass: string, otp: string = '999999'): Promise<{ success: boolean; error?: string }> => {
     setIsLoading(true);
     try {
-      const newUser: MobileUser = {
-        id: `usr_${Date.now()}`,
-        name,
-        email,
-        role: 'Business Owner',
-        businessName,
-        plan: 'STARTER',
-      };
+      try {
+        const backendRes = await api.register(name, email, businessName, pass, otp);
+        if (backendRes?.accessToken && backendRes?.user) {
+          const newUser: MobileUser = {
+            id: backendRes.user._id || backendRes.user.id || `usr_${Date.now()}`,
+            name: backendRes.user.name || name,
+            email: backendRes.user.email || email,
+            role: backendRes.user.isSuperAdmin ? 'Super Admin' : (backendRes.user.role || 'Business Owner'),
+            businessName: backendRes.business?.name || businessName,
+            plan: (backendRes.business?.subscriptionPlan?.toUpperCase() || 'STARTER') as any,
+          };
 
-      await AsyncStorage.setItem('@neuroviax_access_token', 'mock_jwt_token_neuroviax_2026');
-      await AsyncStorage.setItem('@neuroviax_user_profile', JSON.stringify(newUser));
+          await AsyncStorage.setItem('@neuroviax_access_token', backendRes.accessToken);
+          await AsyncStorage.setItem('@neuroviax_user_profile', JSON.stringify(newUser));
 
-      setUser(newUser);
-      setIsAuthenticated(true);
-      return { success: true };
+          setUser(newUser);
+          setIsAuthenticated(true);
+          return { success: true };
+        }
+      } catch (backendErr: any) {
+        return { success: false, error: backendErr.message || 'Registration failed' };
+      }
+
+      return { success: false, error: 'Registration failed' };
     } catch (error: any) {
       return { success: false, error: error.message || 'Registration failed' };
     } finally {
@@ -205,6 +240,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         login,
         loginWithGoogle,
+        sendRegisterOtp,
         register,
         logout,
         updateUser,

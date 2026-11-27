@@ -3,13 +3,16 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // Onboarding & Splash
 import { SplashScreen } from '../screens/SplashScreen';
+import { WelcomeScreen } from '../screens/WelcomeScreen';
 import { OnboardingScreen } from '../screens/OnboardingScreen';
+import { OnboardingCompleteScreen } from '../screens/OnboardingCompleteScreen';
 
 // Auth Screens
 import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
 import { ForgotPasswordScreen } from '../screens/auth/ForgotPasswordScreen';
 import { VerifyOTPScreen } from '../screens/auth/VerifyOTPScreen';
+import { AccountVerificationScreen } from '../screens/auth/AccountVerificationScreen';
 import { ResetPasswordScreen } from '../screens/auth/ResetPasswordScreen';
 
 // Main Tabs
@@ -45,7 +48,9 @@ export const RootNavigator: React.FC = () => {
     >
       {/* Starting Splash & Onboarding */}
       <Stack.Screen name="Splash" component={SplashScreen} />
+      <Stack.Screen name="Welcome" component={WelcomeScreen} />
       <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+      <Stack.Screen name="OnboardingComplete" component={OnboardingCompleteScreen} />
 
       {/* Auth Flow */}
       <Stack.Screen name="Auth" component={LoginScreen} />
@@ -53,6 +58,7 @@ export const RootNavigator: React.FC = () => {
       <Stack.Screen name="Register" component={RegisterScreen} />
       <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
       <Stack.Screen name="VerifyOTP" component={VerifyOTPScreen} />
+      <Stack.Screen name="AccountVerification" component={AccountVerificationScreen} />
       <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
 
       {/* Main Bottom Tabs */}
