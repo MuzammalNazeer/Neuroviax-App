@@ -27,10 +27,14 @@ Splash Screen ──▶ Welcome Screen ──▶ Onboarding (3 Pillars) ──�
 - **Forgot / Reset Password**: End-to-end recovery flow (`ForgotPassword` ➔ 6-digit `VerifyOTP` ➔ `ResetPassword`) updating hashed credentials in MongoDB.
 
 ### 3. Enterprise ERP, AI/ML & Super Admin Cockpit
-- **Executive Dashboard**: Real-time KPIs, Autonomous AI Assistants, and Recent Orders telemetry.
+- **Executive Dashboard & Overviews**: Real-time KPIs, **Business Overview**, **Branch Overview**, **KPI Analytics**, **Sales Overview**, **Profit & Loss Overview**, and **Notifications Center**.
+- **Products & Catalog Management (15 Screens)**: Products Dashboard, Product Listing, Add/Edit Product, Product Details, Image Gallery, Categories (List/Add/Edit), SKU Management, Barcode Management & Scanner, Pricing, Variants, and Product History.
+- **Inventory Management (15 Screens)**: Inventory Dashboard, Stock Overview, Stock Details, Movements, Adjustments, Add/Remove Stock, Stock Transfer, Branch Stock, Low Stock & Out-of-Stock Alerts, Stock Replenishment, Batch Tracking, Inventory Audit, and Physical Stock Count.
+- **POS & Sales Management (21 Screens)**: POS Dashboard, Product Search, Category Selection, POS Barcode Scanner, Shopping Cart, Edit Cart Item, Apply Discount, Tax Configuration, Customer Selection, Checkout, Payment Selection & Processing, Order Confirmation, Digital Receipt, Sales Dashboard, Sales Orders & Details, Status Tracking, Cancel Order, Return & Refund, and Sales History.
+- **Purchase & Procurement (10 Screens)**: Procurement Dashboard, Purchase Orders, Create/Edit/Details PO, Supplier Selection, Goods Receiving (GRN), Purchase Invoice, Purchase History, and Procurement Analytics.
 - **Super Admin Cockpit (`AdminDashboardScreen`)**: Live MongoDB platform metrics, pull-to-refresh, **Registered Users** directory, and **Enterprise Businesses** list.
 - **AI & ML Engines**: Google Gemini Copilot, Hybrid Isolation Forest Anomaly Detection, K-Means Customer Segmentation (RFM), and Sentiment/Intent Analysis.
-- **Full ERP Modules**: Orders, Products, Inventory, Finance, Customers, Suppliers, Reports, Team RBAC, Integrations (Shopify, WooCommerce, Stripe, WhatsApp), Subscriptions, Notifications, and Profile Settings.
+- **Full ERP Modules**: Finance, Customers, Suppliers, Reports, Team RBAC, Integrations (Shopify, WooCommerce, Stripe, WhatsApp), Subscriptions, and Profile Settings (with consistent `←` Back navigation across all screens).
 
 ---
 
@@ -68,12 +72,17 @@ Neuroviax-App/
 │       │   ├── ForgotPasswordScreen.tsx     # Password Recovery Code Dispatch
 │       │   └── ResetPasswordScreen.tsx      # Verified New Password Update
 │       └── main/
-│           ├── DashboardScreen.tsx          # KPIs, AI Assistants, Recent Orders
+│           ├── DashboardScreen.tsx          # Main Dashboard, KPIs, AI Assistants & Module Hubs
+│           ├── BusinessOverviewScreen.tsx   # Enterprise Business Overview & Department Health
+│           ├── BranchOverviewScreen.tsx     # Multi-Branch & Warehouse Node Overview
+│           ├── KPIAnalyticsScreen.tsx       # Executive KPI Targets & Performance Telemetry
+│           ├── SalesOverviewScreen.tsx      # Channel Revenue & Category Performance
+│           ├── ProfitLossScreen.tsx         # P&L Statement Breakdown & Net Margin
 │           ├── AICopilotScreen.tsx          # ChatGPT-style Business AI Copilot
 │           ├── AIInsightsScreen.tsx         # Demand, Cash Flow, Anomaly, RFM Segments
-│           ├── OrdersScreen.tsx             # Orders List, Filter Tabs, Detail Modal
-│           ├── ProductsScreen.tsx           # SKUs, Stock, Cost Margins, Add Product
-│           ├── InventoryScreen.tsx          # Multi-Warehouse Stock & Adjustments
+│           ├── OrdersScreen.tsx             # Sales Orders List, Filter Tabs & Detail Modal
+│           ├── ProductsScreen.tsx           # Products Dashboard & Catalog Hub
+│           ├── InventoryScreen.tsx          # Inventory Dashboard & Warehouse Operations Hub
 │           ├── FinanceScreen.tsx            # Inflow/Outflow Runway & Expenses
 │           ├── CustomersScreen.tsx          # Customer CRM & RFM Segments
 │           ├── SuppliersScreen.tsx          # Vendor Lead-Time & Reliability Ratings
@@ -81,9 +90,25 @@ Neuroviax-App/
 │           ├── TeamScreen.tsx               # Team RBAC & Invitations
 │           ├── IntegrationsScreen.tsx       # Shopify, WooCommerce, Stripe, WhatsApp
 │           ├── SubscriptionScreen.tsx       # Starter, Pro, Enterprise Tiers
-│           ├── NotificationsScreen.tsx      # Push Alert Center
+│           ├── NotificationsScreen.tsx      # Notifications Center (Live Autonomous Signals)
 │           ├── ProfileScreen.tsx            # Settings, Biometric Toggle & API URL
 │           └── AdminDashboardScreen.tsx     # Live Super Admin Cockpit (Users & Businesses)
+│       ├── products/                        # 📦 14 Dedicated Products & Catalog Screens
+│       │   └── (ProductListing, Add/EditProduct, ProductDetails, ProductImageGallery,
+│       │        ProductCategories, Add/EditCategory, SKUManagement, BarcodeManagement,
+│       │        BarcodeScanner, ProductPricing, ProductVariants, ProductHistory)
+│       ├── inventory/                       # 🏭 14 Dedicated Inventory Management Screens
+│       │   └── (StockOverview, StockDetails, StockMovements, StockAdjustment, Add/RemoveStock,
+│       │        StockTransfer, BranchStockManagement, LowStockAlerts, OutOfStockProducts,
+│       │        StockReplenishment, BatchTracking, InventoryAudit, PhysicalStockCount)
+│       ├── pos/                             # 🛒 20 Dedicated POS & Sales Management Screens
+│       │   └── (POSDashboard, POSProductSearch, POSCategorySelection, POSBarcodeScanner,
+│       │        ShoppingCart, EditCartItem, ApplyDiscount, TaxConfiguration, CustomerSelection,
+│       │        Checkout, PaymentSelection, PaymentProcessing, OrderConfirmation, DigitalReceipt,
+│       │        SalesDashboard, SalesOrderDetails, OrderStatusTracking, CancelOrder, ReturnRefund, SalesHistory)
+│       └── procurement/                     # 🚚 10 Dedicated Purchase & Procurement Screens
+│           └── (ProcurementDashboard, PurchaseOrders, Create/Edit/DetailsPurchaseOrder,
+│                SupplierSelection, GoodsReceiving, PurchaseInvoice, PurchaseHistory, ProcurementAnalytics)
 ├── backend/                         # 🚀 Node.js / Express API & MongoDB Service
 │   ├── config/                      # MongoDB connection & Passport OAuth config
 │   ├── controllers/                 # Auth, Admin, AI, Gemini, Orders, Products, Payments, etc.
