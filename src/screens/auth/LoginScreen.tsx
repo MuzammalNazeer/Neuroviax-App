@@ -137,6 +137,13 @@ export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
         style={styles.container}
       >
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          <TouchableOpacity
+            onPress={() => (navigation.canGoBack() ? navigation.goBack() : navigation.replace('Welcome'))}
+            style={styles.backBtn}
+          >
+            <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
+          </TouchableOpacity>
+
           {/* Header */}
           <View style={styles.header}>
             <View style={styles.logoBadge}>
@@ -391,6 +398,15 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     marginBottom: 20,
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: colors.cardBgElevated,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
   },
   logoBadge: {
     width: 56,

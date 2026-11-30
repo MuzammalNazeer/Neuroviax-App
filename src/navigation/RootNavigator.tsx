@@ -34,6 +34,77 @@ import { SubscriptionScreen } from '../screens/main/SubscriptionScreen';
 import { NotificationsScreen } from '../screens/main/NotificationsScreen';
 import { ProfileScreen } from '../screens/main/ProfileScreen';
 import { AdminDashboardScreen } from '../screens/main/AdminDashboardScreen';
+import { BusinessOverviewScreen } from '../screens/main/BusinessOverviewScreen';
+import { BranchOverviewScreen } from '../screens/main/BranchOverviewScreen';
+import { KPIAnalyticsScreen } from '../screens/main/KPIAnalyticsScreen';
+import { SalesOverviewScreen } from '../screens/main/SalesOverviewScreen';
+import { ProfitLossScreen } from '../screens/main/ProfitLossScreen';
+
+// Products & Catalog Screens
+import { ProductListingScreen } from '../screens/products/ProductListingScreen';
+import { AddProductScreen } from '../screens/products/AddProductScreen';
+import { EditProductScreen } from '../screens/products/EditProductScreen';
+import { ProductDetailsScreen } from '../screens/products/ProductDetailsScreen';
+import { ProductImageGalleryScreen } from '../screens/products/ProductImageGalleryScreen';
+import { ProductCategoriesScreen } from '../screens/products/ProductCategoriesScreen';
+import { AddCategoryScreen } from '../screens/products/AddCategoryScreen';
+import { EditCategoryScreen } from '../screens/products/EditCategoryScreen';
+import { SKUManagementScreen } from '../screens/products/SKUManagementScreen';
+import { BarcodeManagementScreen } from '../screens/products/BarcodeManagementScreen';
+import { BarcodeScannerScreen } from '../screens/products/BarcodeScannerScreen';
+import { ProductPricingScreen } from '../screens/products/ProductPricingScreen';
+import { ProductVariantsScreen } from '../screens/products/ProductVariantsScreen';
+import { ProductHistoryScreen } from '../screens/products/ProductHistoryScreen';
+
+// Inventory Management Screens
+import { StockOverviewScreen } from '../screens/inventory/StockOverviewScreen';
+import { StockDetailsScreen } from '../screens/inventory/StockDetailsScreen';
+import { StockMovementsScreen } from '../screens/inventory/StockMovementsScreen';
+import { StockAdjustmentScreen } from '../screens/inventory/StockAdjustmentScreen';
+import { AddStockScreen } from '../screens/inventory/AddStockScreen';
+import { RemoveStockScreen } from '../screens/inventory/RemoveStockScreen';
+import { StockTransferScreen } from '../screens/inventory/StockTransferScreen';
+import { BranchStockManagementScreen } from '../screens/inventory/BranchStockManagementScreen';
+import { LowStockAlertsScreen } from '../screens/inventory/LowStockAlertsScreen';
+import { OutOfStockProductsScreen } from '../screens/inventory/OutOfStockProductsScreen';
+import { StockReplenishmentScreen } from '../screens/inventory/StockReplenishmentScreen';
+import { BatchTrackingScreen } from '../screens/inventory/BatchTrackingScreen';
+import { InventoryAuditScreen } from '../screens/inventory/InventoryAuditScreen';
+import { PhysicalStockCountScreen } from '../screens/inventory/PhysicalStockCountScreen';
+
+// POS & Sales Management Screens
+import { POSDashboardScreen } from '../screens/pos/POSDashboardScreen';
+import { POSProductSearchScreen } from '../screens/pos/POSProductSearchScreen';
+import { POSCategorySelectionScreen } from '../screens/pos/POSCategorySelectionScreen';
+import { POSBarcodeScannerScreen } from '../screens/pos/POSBarcodeScannerScreen';
+import { ShoppingCartScreen } from '../screens/pos/ShoppingCartScreen';
+import { EditCartItemScreen } from '../screens/pos/EditCartItemScreen';
+import { ApplyDiscountScreen } from '../screens/pos/ApplyDiscountScreen';
+import { TaxConfigurationScreen } from '../screens/pos/TaxConfigurationScreen';
+import { CustomerSelectionScreen } from '../screens/pos/CustomerSelectionScreen';
+import { CheckoutScreen } from '../screens/pos/CheckoutScreen';
+import { PaymentSelectionScreen } from '../screens/pos/PaymentSelectionScreen';
+import { PaymentProcessingScreen } from '../screens/pos/PaymentProcessingScreen';
+import { OrderConfirmationScreen } from '../screens/pos/OrderConfirmationScreen';
+import { DigitalReceiptScreen } from '../screens/pos/DigitalReceiptScreen';
+import { SalesDashboardScreen } from '../screens/pos/SalesDashboardScreen';
+import { SalesOrderDetailsScreen } from '../screens/pos/SalesOrderDetailsScreen';
+import { OrderStatusTrackingScreen } from '../screens/pos/OrderStatusTrackingScreen';
+import { CancelOrderScreen } from '../screens/pos/CancelOrderScreen';
+import { ReturnRefundScreen } from '../screens/pos/ReturnRefundScreen';
+import { SalesHistoryScreen } from '../screens/pos/SalesHistoryScreen';
+
+// Purchase & Procurement Screens
+import { ProcurementDashboardScreen } from '../screens/procurement/ProcurementDashboardScreen';
+import { PurchaseOrdersScreen } from '../screens/procurement/PurchaseOrdersScreen';
+import { CreatePurchaseOrderScreen } from '../screens/procurement/CreatePurchaseOrderScreen';
+import { PurchaseOrderDetailsScreen } from '../screens/procurement/PurchaseOrderDetailsScreen';
+import { EditPurchaseOrderScreen } from '../screens/procurement/EditPurchaseOrderScreen';
+import { SupplierSelectionScreen } from '../screens/procurement/SupplierSelectionScreen';
+import { GoodsReceivingScreen } from '../screens/procurement/GoodsReceivingScreen';
+import { PurchaseInvoiceScreen } from '../screens/procurement/PurchaseInvoiceScreen';
+import { PurchaseHistoryScreen } from '../screens/procurement/PurchaseHistoryScreen';
+import { ProcurementAnalyticsScreen } from '../screens/procurement/ProcurementAnalyticsScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -80,6 +151,77 @@ export const RootNavigator: React.FC = () => {
       <Stack.Screen name="Notifications" component={NotificationsScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
       <Stack.Screen name="AdminDashboard" component={AdminDashboardScreen} />
+      <Stack.Screen name="BusinessOverview" component={BusinessOverviewScreen} />
+      <Stack.Screen name="BranchOverview" component={BranchOverviewScreen} />
+      <Stack.Screen name="KPIAnalytics" component={KPIAnalyticsScreen} />
+      <Stack.Screen name="SalesOverview" component={SalesOverviewScreen} />
+      <Stack.Screen name="ProfitLoss" component={ProfitLossScreen} />
+
+      {/* Products & Catalog Management */}
+      <Stack.Screen name="ProductListing" component={ProductListingScreen} />
+      <Stack.Screen name="AddProduct" component={AddProductScreen} />
+      <Stack.Screen name="EditProduct" component={EditProductScreen} />
+      <Stack.Screen name="ProductDetails" component={ProductDetailsScreen} />
+      <Stack.Screen name="ProductImageGallery" component={ProductImageGalleryScreen} />
+      <Stack.Screen name="ProductCategories" component={ProductCategoriesScreen} />
+      <Stack.Screen name="AddCategory" component={AddCategoryScreen} />
+      <Stack.Screen name="EditCategory" component={EditCategoryScreen} />
+      <Stack.Screen name="SKUManagement" component={SKUManagementScreen} />
+      <Stack.Screen name="BarcodeManagement" component={BarcodeManagementScreen} />
+      <Stack.Screen name="BarcodeScanner" component={BarcodeScannerScreen} />
+      <Stack.Screen name="ProductPricing" component={ProductPricingScreen} />
+      <Stack.Screen name="ProductVariants" component={ProductVariantsScreen} />
+      <Stack.Screen name="ProductHistory" component={ProductHistoryScreen} />
+
+      {/* Inventory Management */}
+      <Stack.Screen name="StockOverview" component={StockOverviewScreen} />
+      <Stack.Screen name="StockDetails" component={StockDetailsScreen} />
+      <Stack.Screen name="StockMovements" component={StockMovementsScreen} />
+      <Stack.Screen name="StockAdjustment" component={StockAdjustmentScreen} />
+      <Stack.Screen name="AddStock" component={AddStockScreen} />
+      <Stack.Screen name="RemoveStock" component={RemoveStockScreen} />
+      <Stack.Screen name="StockTransfer" component={StockTransferScreen} />
+      <Stack.Screen name="BranchStockManagement" component={BranchStockManagementScreen} />
+      <Stack.Screen name="LowStockAlerts" component={LowStockAlertsScreen} />
+      <Stack.Screen name="OutOfStockProducts" component={OutOfStockProductsScreen} />
+      <Stack.Screen name="StockReplenishment" component={StockReplenishmentScreen} />
+      <Stack.Screen name="BatchTracking" component={BatchTrackingScreen} />
+      <Stack.Screen name="InventoryAudit" component={InventoryAuditScreen} />
+      <Stack.Screen name="PhysicalStockCount" component={PhysicalStockCountScreen} />
+
+      {/* POS & Sales Management */}
+      <Stack.Screen name="POSDashboard" component={POSDashboardScreen} />
+      <Stack.Screen name="POSProductSearch" component={POSProductSearchScreen} />
+      <Stack.Screen name="POSCategorySelection" component={POSCategorySelectionScreen} />
+      <Stack.Screen name="POSBarcodeScanner" component={POSBarcodeScannerScreen} />
+      <Stack.Screen name="ShoppingCart" component={ShoppingCartScreen} />
+      <Stack.Screen name="EditCartItem" component={EditCartItemScreen} />
+      <Stack.Screen name="ApplyDiscount" component={ApplyDiscountScreen} />
+      <Stack.Screen name="TaxConfiguration" component={TaxConfigurationScreen} />
+      <Stack.Screen name="CustomerSelection" component={CustomerSelectionScreen} />
+      <Stack.Screen name="Checkout" component={CheckoutScreen} />
+      <Stack.Screen name="PaymentSelection" component={PaymentSelectionScreen} />
+      <Stack.Screen name="PaymentProcessing" component={PaymentProcessingScreen} />
+      <Stack.Screen name="OrderConfirmation" component={OrderConfirmationScreen} />
+      <Stack.Screen name="DigitalReceipt" component={DigitalReceiptScreen} />
+      <Stack.Screen name="SalesDashboard" component={SalesDashboardScreen} />
+      <Stack.Screen name="SalesOrderDetails" component={SalesOrderDetailsScreen} />
+      <Stack.Screen name="OrderStatusTracking" component={OrderStatusTrackingScreen} />
+      <Stack.Screen name="CancelOrder" component={CancelOrderScreen} />
+      <Stack.Screen name="ReturnRefund" component={ReturnRefundScreen} />
+      <Stack.Screen name="SalesHistory" component={SalesHistoryScreen} />
+
+      {/* Purchase & Procurement */}
+      <Stack.Screen name="ProcurementDashboard" component={ProcurementDashboardScreen} />
+      <Stack.Screen name="PurchaseOrders" component={PurchaseOrdersScreen} />
+      <Stack.Screen name="CreatePurchaseOrder" component={CreatePurchaseOrderScreen} />
+      <Stack.Screen name="PurchaseOrderDetails" component={PurchaseOrderDetailsScreen} />
+      <Stack.Screen name="EditPurchaseOrder" component={EditPurchaseOrderScreen} />
+      <Stack.Screen name="SupplierSelection" component={SupplierSelectionScreen} />
+      <Stack.Screen name="GoodsReceiving" component={GoodsReceivingScreen} />
+      <Stack.Screen name="PurchaseInvoice" component={PurchaseInvoiceScreen} />
+      <Stack.Screen name="PurchaseHistory" component={PurchaseHistoryScreen} />
+      <Stack.Screen name="ProcurementAnalytics" component={ProcurementAnalyticsScreen} />
     </Stack.Navigator>
   );
 };

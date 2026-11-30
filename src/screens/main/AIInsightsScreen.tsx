@@ -33,6 +33,8 @@ export const AIInsightsScreen: React.FC<{ navigation: any }> = ({ navigation }) 
       <Header
         title="AI Intelligence Core"
         subtitle="Prophet · Isolation Forest · K-Means · Gemini"
+        showBack
+        onBack={() => (navigation.canGoBack() ? navigation.goBack() : navigation.navigate('DashboardTab'))}
       />
 
       {/* Navigation Pills */}

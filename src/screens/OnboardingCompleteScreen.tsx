@@ -6,6 +6,7 @@ import {
   SafeAreaView,
   ScrollView,
   Animated,
+  TouchableOpacity,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -74,6 +75,13 @@ export const OnboardingCompleteScreen: React.FC<{ navigation: any }> = ({ naviga
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <Animated.View style={[styles.container, { opacity: fadeAnim }]}>
+          <TouchableOpacity
+            onPress={() => (navigation.canGoBack() ? navigation.goBack() : navigation.replace('Onboarding'))}
+            style={styles.backBtn}
+          >
+            <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
+          </TouchableOpacity>
+
           {/* Hero Icon */}
           <View style={styles.hero}>
             <Animated.View style={[styles.rocketWrapper, { transform: [{ scale: pulseAnim }] }]}>
@@ -171,6 +179,15 @@ const styles = StyleSheet.create({
   hero: {
     alignItems: 'center',
     marginBottom: 28,
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: colors.cardBgElevated,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 16,
   },
   rocketWrapper: {
     width: 88,

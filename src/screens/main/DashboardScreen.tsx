@@ -208,6 +208,37 @@ export const DashboardScreen: React.FC<{ navigation: any }> = ({ navigation }) =
           </TouchableOpacity>
         </View>
 
+        {/* Executive Overviews & Analytics */}
+        <View style={[styles.sectionHeader, { marginTop: 18 }]}>
+          <Text style={styles.sectionTitle}>Executive Overviews</Text>
+          <TouchableOpacity onPress={() => navigation.navigate('BusinessOverview')}>
+            <Text style={styles.sectionLink}>Business Overview</Text>
+          </TouchableOpacity>
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 18 }}>
+          {[
+            { label: 'Business', route: 'BusinessOverview', icon: 'business-outline', color: colors.primary },
+            { label: 'Branches', route: 'BranchOverview', icon: 'git-branch-outline', color: colors.secondaryLight },
+            { label: 'KPIs', route: 'KPIAnalytics', icon: 'analytics-outline', color: '#f59e0b' },
+            { label: 'Sales', route: 'SalesOverview', icon: 'bar-chart-outline', color: '#10b981' },
+            { label: 'P & L', route: 'ProfitLoss', icon: 'pie-chart-outline', color: '#a78bfa' },
+            { label: 'POS Hub', route: 'POSDashboard', icon: 'calculator-outline', color: '#38bdf8' },
+            { label: 'Sales Hub', route: 'SalesDashboard', icon: 'cart-outline', color: '#f472b6' },
+            { label: 'Procure', route: 'ProcurementDashboard', icon: 'briefcase-outline', color: '#fbbf24' },
+          ].map((ov) => (
+            <TouchableOpacity
+              key={ov.route}
+              style={[styles.quickActionCard, { width: 92, marginRight: 10, paddingVertical: 12 }]}
+              onPress={() => navigation.navigate(ov.route)}
+            >
+              <View style={[styles.qaIconWrapper, { backgroundColor: `${ov.color}20` }]}>
+                <Ionicons name={ov.icon as any} size={20} color={ov.color} />
+              </View>
+              <Text style={styles.qaLabel}>{ov.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+
         {/* 6 Autonomous AI Assistants */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Autonomous AI Assistants</Text>

@@ -62,6 +62,8 @@ export const OrdersScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
       <Header
         title="Sales Orders"
         subtitle={`${orders.length} Enterprise Transactions`}
+        showBack
+        onBack={() => (navigation.canGoBack() ? navigation.goBack() : navigation.navigate('DashboardTab'))}
         rightAction={{
           icon: 'add-circle-outline',
           onPress: handleCreateOrder,

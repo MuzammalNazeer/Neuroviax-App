@@ -95,7 +95,13 @@ export const OnboardingScreen: React.FC<{ navigation: any }> = ({ navigation }) 
       {/* Top Header Bar */}
       <View style={styles.topBar}>
         <View style={styles.brandRow}>
-          <Ionicons name="hardware-chip" size={20} color={colors.primary} />
+          <TouchableOpacity
+            onPress={() => (navigation.canGoBack() ? navigation.goBack() : navigation.replace('Welcome'))}
+            style={styles.backBtn}
+          >
+            <Ionicons name="arrow-back" size={20} color={colors.textPrimary} />
+          </TouchableOpacity>
+          <Ionicons name="hardware-chip" size={20} color={colors.primary} style={{ marginLeft: 10 }} />
           <Text style={styles.brandName}>Neuroviax AI</Text>
         </View>
 
@@ -240,6 +246,14 @@ const styles = StyleSheet.create({
   },
   brandRow: {
     flexDirection: 'row',
+    alignItems: 'center',
+  },
+  backBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: colors.cardBgElevated,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   brandName: {

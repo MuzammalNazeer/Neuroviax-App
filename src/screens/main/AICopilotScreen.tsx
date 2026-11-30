@@ -89,6 +89,8 @@ export const AICopilotScreen: React.FC<{ navigation: any }> = ({ navigation }) =
       <Header
         title="AI Executive Copilot"
         subtitle="Multi-Modal ERP Intelligence"
+        showBack
+        onBack={() => (navigation.canGoBack() ? navigation.goBack() : navigation.navigate('DashboardTab'))}
         rightAction={{
           icon: 'trash-outline',
           onPress: clearChat,

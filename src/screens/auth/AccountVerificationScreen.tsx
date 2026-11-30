@@ -6,6 +6,7 @@ import {
   SafeAreaView,
   ScrollView,
   Animated,
+  TouchableOpacity,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -80,6 +81,13 @@ export const AccountVerificationScreen: React.FC<{ navigation: any }> = ({ navig
           ]}
         >
           {/* Verified Shield Hero */}
+          <TouchableOpacity
+            onPress={() => (navigation.canGoBack() ? navigation.goBack() : navigation.replace('Login'))}
+            style={styles.backBtn}
+          >
+            <Ionicons name="arrow-back" size={22} color={colors.textPrimary} />
+          </TouchableOpacity>
+
           <View style={styles.hero}>
             <View style={styles.iconCircle}>
               <Ionicons name="shield-checkmark" size={44} color={colors.primary} />
@@ -172,6 +180,15 @@ const styles = StyleSheet.create({
   hero: {
     alignItems: 'center',
     marginBottom: 24,
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: colors.cardBgElevated,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 16,
   },
   iconCircle: {
     width: 84,

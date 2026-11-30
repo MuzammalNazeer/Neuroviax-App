@@ -1,90 +1,193 @@
-# 📱 Neuroviax AI - Enterprise Mobile Ecosystem
+# 📱 Neuroviax AI — Enterprise Mobile & ERP Ecosystem
 
-An autonomous AI-powered **React Native (Expo SDK 58 + TypeScript)** mobile application backed by a dedicated **Node.js / Express REST API** & **MongoDB Database**.
+An autonomous AI-powered **React Native (Expo SDK 58 + TypeScript)** mobile & web application backed by a dedicated **Node.js / Express REST API**, **MongoDB Database**, **Google Gemini AI**, **Stripe Payments**, and **Firebase Google SSO**.
 
-> **Note**: This repository is strictly the **React Native Mobile App** and its supporting backend API and database services. All legacy web code has been removed.
+> **Note**: This repository contains the complete **React Native (Expo) Mobile/Web App** and its supporting **Node.js / Express Backend API**.
 
 ---
 
-## 🏗️ Architecture Overview
+## ✨ Key Features & User Flow
+
+### 1. Onboarding & Entry Flow
+```text
+Splash Screen ──▶ Welcome Screen ──▶ Onboarding (3 Pillars) ──▶ Onboarding Complete ──▶ Login / Register
+```
+- **Splash Screen**: Animated Cyber Emerald neural loader & auth session check.
+- **Welcome Screen**: Live system status indicator, 3 core pillars showcase, and Sign In / Register actions.
+- **Onboarding Carousel**:
+  1. **Business Intelligence** — Predictive telemetry, executive analytics & demand forecasts.
+  2. **AI Automation** — Self-regulating neural ERP loops & automated procurement.
+  3. **Business Management** — Unified inventory, multi-channel orders, cash flow & logistics.
+- **Onboarding Complete**: Summary of initialized enterprise modules and launch CTAs.
+
+### 2. Real Authentication, OTP & Password Recovery
+- **Register Business**: Creates real User, Business Workspace, and Main Branch in MongoDB after **6-digit email OTP verification** (`VerifyOTPScreen`).
+- **Account Verification**: Animated provisioning checklist (`AccountVerificationScreen`) confirming identity, workspace, and AI telemetry sync.
+- **Sign In**: Email/Password authentication verified with `bcryptjs` + JWT tokens, plus **Continue with Google** (Firebase Web SDK popup + built-in Google Account Chooser).
+- **Forgot / Reset Password**: End-to-end recovery flow (`ForgotPassword` ➔ 6-digit `VerifyOTP` ➔ `ResetPassword`) updating hashed credentials in MongoDB.
+
+### 3. Enterprise ERP, AI/ML & Super Admin Cockpit
+- **Executive Dashboard**: Real-time KPIs, Autonomous AI Assistants, and Recent Orders telemetry.
+- **Super Admin Cockpit (`AdminDashboardScreen`)**: Live MongoDB platform metrics, pull-to-refresh, **Registered Users** directory, and **Enterprise Businesses** list.
+- **AI & ML Engines**: Google Gemini Copilot, Hybrid Isolation Forest Anomaly Detection, K-Means Customer Segmentation (RFM), and Sentiment/Intent Analysis.
+- **Full ERP Modules**: Orders, Products, Inventory, Finance, Customers, Suppliers, Reports, Team RBAC, Integrations (Shopify, WooCommerce, Stripe, WhatsApp), Subscriptions, Notifications, and Profile Settings.
+
+---
+
+## 🏗️ Complete Project Structure
 
 ```text
 Neuroviax-App/
-├── assets/                    # App icons, splash screen, adaptive icons
-├── src/                       # 📱 Pure React Native Mobile Application
-│   ├── theme/                 # Cyber Emerald theme & design tokens
-│   ├── context/               # AuthContext (sessions, tokens, RBAC)
-│   ├── services/              # API Client (live server + offline mock fallback)
-│   ├── components/            # Reusable UI (Header, Button, Input, Card, StatCard, Badge)
-│   ├── navigation/            # RootNavigator & MainTabNavigator
+├── assets/                          # App icons, splash screen, adaptive icons
+├── src/                             # 📱 React Native / Expo Application (TypeScript)
+│   ├── theme/
+│   │   ├── colors.ts                # Cyber Emerald theme & design tokens
+│   │   └── responsive.ts            # Responsive layout & breakpoint utilities
+│   ├── context/
+│   │   └── AuthContext.tsx          # JWT sessions, Google SSO, OTP signup
+│   ├── services/
+│   │   ├── api.ts                   # REST client + safe response unwrapping & fallbacks
+│   │   ├── firebase.ts              # Firebase Web SDK & Google Sign-In handler
+│   │   └── mockData.ts              # Structured fallback datasets
+│   ├── components/                  # Badge, Button, Card, Header, Input, StatCard
+│   ├── utils/
+│   │   └── alert.ts                 # Cross-platform alert helper
+│   ├── navigation/
+│   │   ├── RootNavigator.tsx        # Stack navigation (Splash -> Welcome -> Onboarding -> Auth -> MainTabs)
+│   │   └── MainTabNavigator.tsx     # Bottom tabs (Dashboard, AI Copilot, Insights, Orders, Inventory)
 │   └── screens/
 │       ├── SplashScreen.tsx             # Animated Neural Splash Screen
-│       ├── WelcomeScreen.tsx            # Executive Welcome Cockpit Entry
-│       ├── OnboardingScreen.tsx         # 3-Slide Interactive Carousel (BI, AI Automation, Management)
+│       ├── WelcomeScreen.tsx            # Executive Welcome Entry Screen
+│       ├── OnboardingScreen.tsx         # 3-Slide Carousel (BI, AI Automation, Business Management)
+│       ├── OnboardingCompleteScreen.tsx # Post-Onboarding Summary & Launch Screen
 │       ├── auth/
-│       │   ├── LoginScreen.tsx          # Login + Quick Demo Credentials Fill
-│       │   ├── RegisterScreen.tsx       # Enterprise Account Registration
-│       │   ├── VerifyOTPScreen.tsx      # 6-Digit Two-Factor OTP Security
-│       │   ├── ForgotPasswordScreen.tsx # Password Reset Code Dispatch
-│       │   └── ResetPasswordScreen.tsx  # New Password Form
+│       │   ├── LoginScreen.tsx              # Real Login + Google SSO
+│       │   ├── RegisterScreen.tsx           # Business Registration + OTP Trigger
+│       │   ├── VerifyOTPScreen.tsx          # 6-Digit OTP Verification (Signup & Recovery)
+│       │   ├── AccountVerificationScreen.tsx# Workspace & Identity Verification Summary
+│       │   ├── ForgotPasswordScreen.tsx     # Password Recovery Code Dispatch
+│       │   └── ResetPasswordScreen.tsx      # Verified New Password Update
 │       └── main/
-│           ├── DashboardScreen.tsx      # KPIs, 6 Autonomous AI Assistants, Revenue Trends
-│           ├── AICopilotScreen.tsx      # ChatGPT-style Business AI Copilot
-│           ├── AIInsightsScreen.tsx     # Demand, Cash Flow, Anomaly, RFM Segments, ABOP
-│           ├── OrdersScreen.tsx         # Orders List, Filter tabs, Detail modal, Status updates
-│           ├── ProductsScreen.tsx       # SKUs, Stock, Cost margins, Add Product
-│           ├── InventoryScreen.tsx      # Multi-warehouse stock tracking, Adjustment modal
-│           ├── FinanceScreen.tsx        # Inflow/Outflow runway, Add Expense modal
-│           ├── CustomersScreen.tsx      # Customer CRM, RFM segments, Call/Email buttons
-│           ├── SuppliersScreen.tsx      # Vendor lead-time, reliability ratings
-│           ├── ReportsScreen.tsx        # Audited BI reports (30d, 90d, YTD), PDF/CSV export
-│           ├── TeamScreen.tsx           # Team RBAC & Invite modal
-│           ├── IntegrationsScreen.tsx   # Shopify, WooCommerce, Stripe, WhatsApp toggles
-│           ├── SubscriptionScreen.tsx   # Starter, Pro, Enterprise tier upgrades
-│           ├── NotificationsScreen.tsx  # Push alert center (Stockout, Anomaly, Payment)
-│           ├── ProfileScreen.tsx        # Settings, Biometric toggle, Configurable API URL
-│           └── AdminDashboardScreen.tsx # Super Admin Multi-Tenant Cockpit
-├── backend/                   # 🚀 Node.js / Express API & Database Service
-│   ├── config/                # MongoDB & auto-fallback in-memory database
-│   ├── controllers/           # AI, Orders, Products, Payments, Auth controllers
-│   ├── models/                # Mongoose schema models
-│   ├── routes/                # REST endpoints
-│   ├── seed/                  # Demo seed generator
-│   └── server.js              # Express app entry
-├── App.tsx                    # Root React Native Entry
-├── app.json                   # Expo App Configuration
-├── index.ts                   # registerRootComponent
-├── package.json               # Scripts & dependencies
-└── tsconfig.json              # TypeScript Configuration
+│           ├── DashboardScreen.tsx          # KPIs, AI Assistants, Recent Orders
+│           ├── AICopilotScreen.tsx          # ChatGPT-style Business AI Copilot
+│           ├── AIInsightsScreen.tsx         # Demand, Cash Flow, Anomaly, RFM Segments
+│           ├── OrdersScreen.tsx             # Orders List, Filter Tabs, Detail Modal
+│           ├── ProductsScreen.tsx           # SKUs, Stock, Cost Margins, Add Product
+│           ├── InventoryScreen.tsx          # Multi-Warehouse Stock & Adjustments
+│           ├── FinanceScreen.tsx            # Inflow/Outflow Runway & Expenses
+│           ├── CustomersScreen.tsx          # Customer CRM & RFM Segments
+│           ├── SuppliersScreen.tsx          # Vendor Lead-Time & Reliability Ratings
+│           ├── ReportsScreen.tsx            # Audited BI Reports & Exports
+│           ├── TeamScreen.tsx               # Team RBAC & Invitations
+│           ├── IntegrationsScreen.tsx       # Shopify, WooCommerce, Stripe, WhatsApp
+│           ├── SubscriptionScreen.tsx       # Starter, Pro, Enterprise Tiers
+│           ├── NotificationsScreen.tsx      # Push Alert Center
+│           ├── ProfileScreen.tsx            # Settings, Biometric Toggle & API URL
+│           └── AdminDashboardScreen.tsx     # Live Super Admin Cockpit (Users & Businesses)
+├── backend/                         # 🚀 Node.js / Express API & MongoDB Service
+│   ├── config/                      # MongoDB connection & Passport OAuth config
+│   ├── controllers/                 # Auth, Admin, AI, Gemini, Orders, Products, Payments, etc.
+│   ├── middleware/                  # JWT Auth, Super Admin RBAC, Error Handlers
+│   ├── models/                      # 18 Mongoose schemas (User, Business, Branch, Order, Product,
+│   │                                # Inventory, Customer, Supplier, Payment, Expense, Report,
+│   │                                # Subscription, SubscriptionPlan, Notification, Integration,
+│   │                                # OtpVerification, AIRecommendation, AuditLog)
+│   ├── routes/                      # 21 Express REST route modules
+│   ├── seed/                        # Database seed generator
+│   ├── utils/                       # Email sender, JWT token generator, asyncHandler
+│   ├── .env.example                 # Environment variables template
+│   ├── package.json                 # Backend dependencies & scripts
+│   └── server.js                    # Express server entry (Port 5000)
+├── App.tsx                          # Root Entry + Global Web Focus-Outline Reset
+├── app.json                         # Expo Configuration
+├── google-services.json             # Firebase Android Configuration
+├── index.ts                         # registerRootComponent
+├── Neuroviax_API.postman_collection.json # Postman API collection
+├── package.json                     # Frontend scripts & dependencies
+└── tsconfig.json                    # TypeScript Configuration
 ```
 
 ---
 
-## 🚀 How to Run the App & Backend
+## 🛠️ Prerequisites
 
-### 1. Run the React Native Mobile App
+- **Node.js** (v18+ recommended)
+- **npm**
+- **MongoDB** running locally on `127.0.0.1:27017` *(or configured in `backend/.env` using `backend/.env.example`)*
+- **Expo Go** app (optional, for testing on physical iOS/Android devices)
+
+---
+
+## 🚀 How to Install & Run
+
+### 1. Configure Environment (Backend)
+Copy `backend/.env.example` to `backend/.env` and set your keys (`MONGO_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `GEMINI_API_KEY`, `STRIPE_SECRET_KEY`, `SMTP_*` if needed).
+
+### 2. Install Dependencies
 ```bash
-# In the root folder:
-npm start
+# Install frontend dependencies (root folder)
+npm install
+
+# Install backend dependencies
+npm --prefix backend install
 ```
-- Press `a` for **Android** emulator or connected device.
-- Press `i` for **iOS** simulator.
-- Press `w` for **Web** preview (`http://localhost:8081`).
-- Scan the printed QR code using the **Expo Go** mobile app on your physical phone!
 
-### 2. Run the Backend API & Database
+### 3. Start the Backend API Server (Port `5000`)
 ```bash
-# Starts the Node.js/Express API server on port 5000:
+# Production / standard start:
 npm run backend
 
-# Or in development watch mode:
+# Or development watch mode (nodemon):
 npm run backend:dev
+
+# Optional — seed initial data:
+npm run backend:seed
 ```
-* **Database**: Automatically connects to local MongoDB (`mongodb://127.0.0.1:27017/neuroviax`). If MongoDB is not running, it automatically activates an **In-Memory database** with full pre-seeded demo data so testing is seamless!
+- **API Base URL**: `http://localhost:5000`
+- **Health Check**: `GET http://localhost:5000/`
+
+### 4. Start the Frontend App (Port `8081`)
+```bash
+# Start Metro Bundler (interactive CLI):
+npm start
+
+# Or launch Web Preview directly:
+npm run web
+```
+- **Web Preview**: Open [http://localhost:8081](http://localhost:8081) in your browser.
+- **Android Emulator**: Press `a` in the Expo terminal (or run `npm run android`).
+- **iOS Simulator**: Press `i` in the Expo terminal (or run `npm run ios`).
+- **Physical Device**: Scan the QR code using **Expo Go**.
 
 ---
 
-## 🔑 Demo Account
-- **Email**: `admin@neuroviax.ai`
-- **Password**: `password123`
-- Or click the **Demo Mode** button on the Onboarding screen for instant access!
+## 🔌 Core Backend API Endpoints
+
+| Module | Endpoint | Description |
+| :--- | :--- | :--- |
+| **Auth** | `POST /api/auth/register-send-otp` | Dispatch 6-digit email verification OTP |
+| **Auth** | `POST /api/auth/register` | Verify OTP and create User, Business & Branch |
+| **Auth** | `POST /api/auth/login` | Authenticate user and issue JWT tokens |
+| **Auth** | `POST /api/auth/google` | Google SSO login & atomic workspace creation |
+| **Auth** | `POST /api/auth/forgot-password` | Send 6-digit password reset OTP |
+| **Auth** | `POST /api/auth/verify-otp` | Validate reset OTP and issue `resetToken` |
+| **Auth** | `POST /api/auth/reset-password` | Update password with verified `resetToken` |
+| **Admin** | `GET /api/admin/stats` | Live platform KPIs (Users, Businesses, Volume) |
+| **Admin** | `GET /api/admin/users` | List all registered users & workspace roles |
+| **Admin** | `GET /api/admin/businesses` | List all registered enterprise businesses |
+| **AI / ML** | `/api/ai`, `/api/gemini`, `/api/anomalies`, `/api/customer-segmentation`, `/api/sentiment` | Gemini Copilot, Isolation Forest, K-Means RFM & Sentiment |
+| **ERP** | `/api/orders`, `/api/products`, `/api/inventory`, `/api/customers`, `/api/suppliers`, `/api/expenses`, `/api/payments`, `/api/reports` | Core ERP & financial operations |
+
+---
+
+## 🧪 Verification & Tests
+
+- **Frontend TypeScript Check**:
+  ```bash
+  npx tsc --noEmit
+  ```
+- **Backend ML/Billing Tests** (inside `backend/`):
+  - `node backend/test_hybrid_anomaly.js`
+  - `node backend/test_isolation_forest.js`
+  - `node backend/test_kmeans_segmentation.js`
+  - `node backend/test_subscription_system.js`
