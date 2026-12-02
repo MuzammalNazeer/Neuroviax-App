@@ -107,6 +107,39 @@ export const ProfileScreen: React.FC<{ navigation: any }> = ({ navigation }) => 
 
           <TouchableOpacity
             style={styles.menuItem}
+            onPress={() => navigation.navigate('EditProfile')}
+          >
+            <View style={styles.menuItemLeft}>
+              <Ionicons name="person-outline" size={20} color={colors.primary} />
+              <Text style={styles.menuItemText}>Edit Personal Profile</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => navigation.navigate('SecuritySettings')}
+          >
+            <View style={styles.menuItemLeft}>
+              <Ionicons name="shield-checkmark-outline" size={20} color="#10b981" />
+              <Text style={styles.menuItemText}>Security & Change Password</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => navigation.navigate('BusinessSettings')}
+          >
+            <View style={styles.menuItemLeft}>
+              <Ionicons name="business-outline" size={20} color="#f59e0b" />
+              <Text style={styles.menuItemText}>Business & Branch Settings</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
             onPress={() => navigation.navigate('Team')}
           >
             <View style={styles.menuItemLeft}>

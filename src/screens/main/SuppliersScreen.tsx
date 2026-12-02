@@ -7,6 +7,7 @@ import {
   FlatList,
   TouchableOpacity,
   Linking,
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
@@ -21,18 +22,68 @@ export const SuppliersScreen: React.FC<{ navigation: any }> = ({ navigation }) =
   return (
     <SafeAreaView style={styles.safeArea}>
       <Header
-        title="Supplier Logistics"
+        title="Supplier Dashboard"
         subtitle="Global Vendor Procurement"
         showBack
         onBack={() => navigation.goBack()}
+        rightAction={{
+          icon: 'add-circle-outline',
+          onPress: () => navigation.navigate('AddSupplier'),
+        }}
       />
 
       <FlatList
         data={suppliers}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
+            {[
+              { label: 'Directory', route: 'SupplierDirectory', icon: 'business-outline', color: colors.primary },
+              { label: 'Add Vendor', route: 'AddSupplier', icon: 'add-circle-outline', color: colors.secondaryLight },
+              { label: 'Scorecard', route: 'SupplierPerformance', icon: 'analytics-outline', color: '#10b981' },
+              { label: 'PO History', route: 'SupplierPurchaseHistory', icon: 'cart-outline', color: '#f59e0b' },
+              { label: 'Payments', route: 'SupplierPaymentHistory', icon: 'cash-outline', color: '#38bdf8' },
+              { label: 'SLA Monitor', route: 'SupplierSLAMonitoring', icon: 'shield-checkmark-outline', color: '#a78bfa' },
+            ].map((tool) => (
+              <TouchableOpacity
+                key={tool.route}
+                onPress={() => navigation.navigate(tool.route)}
+                activeOpacity={0.8}
+                style={{
+                  width: 84,
+                  backgroundColor: colors.cardBg,
+                  borderWidth: 1,
+                  borderColor: colors.cardBorder,
+                  borderRadius: 12,
+                  paddingVertical: 10,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 10,
+                }}
+              >
+                <Ionicons name={tool.icon as any} size={20} color={tool.color} style={{ marginBottom: 4 }} />
+                <Text style={{ fontSize: 11, fontWeight: '700', color: '#ffffff' }}>{tool.label}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        }
         renderItem={({ item }) => (
-          <Card style={styles.card}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() =>
+              navigation.navigate('SupplierDetails', {
+                supplier: {
+                  name: item.name,
+                  category: item.contactPerson,
+                  leadTime: `${item.leadTimeDays} Days`,
+                  rating: 4.8,
+                  reliability: item.reliabilityScore,
+                },
+              })
+            }
+          >
+            <Card style={styles.card}>
             <View style={styles.topRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.name}>{item.name}</Text>
@@ -75,6 +126,7 @@ export const SuppliersScreen: React.FC<{ navigation: any }> = ({ navigation }) =
               </TouchableOpacity>
             </View>
           </Card>
+          </TouchableOpacity>
         )}
       />
     </SafeAreaView>

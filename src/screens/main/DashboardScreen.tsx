@@ -225,6 +225,9 @@ export const DashboardScreen: React.FC<{ navigation: any }> = ({ navigation }) =
             { label: 'POS Hub', route: 'POSDashboard', icon: 'calculator-outline', color: '#38bdf8' },
             { label: 'Sales Hub', route: 'SalesDashboard', icon: 'cart-outline', color: '#f472b6' },
             { label: 'Procure', route: 'ProcurementDashboard', icon: 'briefcase-outline', color: '#fbbf24' },
+            { label: 'CRM', route: 'Customers', icon: 'people-outline', color: '#34d399' },
+            { label: 'Suppliers', route: 'Suppliers', icon: 'storefront-outline', color: '#60a5fa' },
+            { label: 'AI Center', route: 'AICommandCenter', icon: 'hardware-chip-outline', color: colors.primary },
           ].map((ov) => (
             <TouchableOpacity
               key={ov.route}

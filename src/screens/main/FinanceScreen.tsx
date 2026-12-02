@@ -7,6 +7,7 @@ import {
   FlatList,
   TouchableOpacity,
   Modal,
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
@@ -83,6 +84,48 @@ export const FinanceScreen: React.FC<{ navigation: any }> = ({ navigation }) => 
       </View>
 
       <View style={styles.listHeader}>
+        <Text style={styles.listTitle}>Payments & Finance Modules</Text>
+      </View>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ maxHeight: 88, marginBottom: 12 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
+        {[
+          { label: 'Payments', route: 'PaymentsDashboard', icon: 'card-outline', color: colors.primary },
+          { label: 'Txns', route: 'PaymentTransactions', icon: 'swap-horizontal-outline', color: colors.secondaryLight },
+          { label: 'Methods', route: 'PaymentMethods', icon: 'wallet-outline', color: '#10b981' },
+          { label: 'Cash Mgmt', route: 'CashManagement', icon: 'cash-outline', color: '#f59e0b' },
+          { label: 'Banks', route: 'BankAccounts', icon: 'business-outline', color: '#38bdf8' },
+          { label: 'Bank Feed', route: 'BankTransactions', icon: 'list-outline', color: '#a78bfa' },
+          { label: 'Reconcile', route: 'PaymentReconciliation', icon: 'checkmark-done-outline', color: '#34d399' },
+          { label: 'Expenses', route: 'ExpenseDashboard', icon: 'receipt-outline', color: '#f87171' },
+          { label: 'Add Exp.', route: 'AddExpense', icon: 'add-circle-outline', color: colors.primaryLight },
+          { label: 'Categories', route: 'ExpenseCategories', icon: 'folder-outline', color: '#fbbf24' },
+          { label: 'History', route: 'ExpenseHistory', icon: 'time-outline', color: '#94a3b8' },
+          { label: 'Cash Flow', route: 'CashFlowOverview', icon: 'pulse-outline', color: '#10b981' },
+          { label: 'Summary', route: 'FinancialSummary', icon: 'pie-chart-outline', color: '#f472b6' },
+        ].map((tool) => (
+          <TouchableOpacity
+            key={tool.route}
+            onPress={() => navigation.navigate(tool.route)}
+            activeOpacity={0.8}
+            style={{
+              width: 82,
+              backgroundColor: colors.cardBg,
+              borderWidth: 1,
+              borderColor: colors.cardBorder,
+              borderRadius: 12,
+              paddingVertical: 10,
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginRight: 10,
+            }}
+          >
+            <Ionicons name={tool.icon as any} size={20} color={tool.color} style={{ marginBottom: 4 }} />
+            <Text style={{ fontSize: 11, fontWeight: '700', color: '#ffffff' }}>{tool.label}</Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+
+      <View style={styles.listHeader}>
         <Text style={styles.listTitle}>Recent Operating Expenses</Text>
       </View>
 
@@ -91,22 +134,24 @@ export const FinanceScreen: React.FC<{ navigation: any }> = ({ navigation }) => 
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => (
-          <Card style={styles.expenseCard}>
-            <View style={styles.expenseTop}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.expenseTitle}>{item.title}</Text>
-                <Text style={styles.expenseDate}>{item.date} • {item.category}</Text>
+          <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.navigate('ExpenseDetails', { expense: item })}>
+            <Card style={styles.expenseCard}>
+              <View style={styles.expenseTop}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.expenseTitle}>{item.title}</Text>
+                  <Text style={styles.expenseDate}>{item.date} • {item.category}</Text>
+                </View>
+                <View style={{ alignItems: 'flex-end' }}>
+                  <Text style={styles.expenseAmount}>-${item.amount.toFixed(2)}</Text>
+                  <Badge
+                    label={item.status}
+                    variant={item.status === 'paid' ? 'success' : 'warning'}
+                    size="sm"
+                  />
+                </View>
               </View>
-              <View style={{ alignItems: 'flex-end' }}>
-                <Text style={styles.expenseAmount}>-${item.amount.toFixed(2)}</Text>
-                <Badge
-                  label={item.status}
-                  variant={item.status === 'paid' ? 'success' : 'warning'}
-                  size="sm"
-                />
-              </View>
-            </View>
-          </Card>
+            </Card>
+          </TouchableOpacity>
         )}
       />
 

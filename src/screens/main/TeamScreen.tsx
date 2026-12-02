@@ -7,6 +7,7 @@ import {
   FlatList,
   TouchableOpacity,
   Modal,
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
@@ -75,8 +76,36 @@ export const TeamScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
         data={members}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
+            {[
+              { label: 'Members', route: 'TeamMembers', icon: 'people-outline', color: colors.primary },
+              { label: 'Invite', route: 'InviteTeamMember', icon: 'person-add-outline', color: colors.secondaryLight },
+              { label: 'Roles & RBAC', route: 'RolesPermissions', icon: 'shield-checkmark-outline', color: '#a78bfa' },
+            ].map((t) => (
+              <TouchableOpacity
+                key={t.route}
+                onPress={() => navigation.navigate(t.route)}
+                style={{
+                  width: 94,
+                  backgroundColor: colors.cardBg,
+                  borderWidth: 1,
+                  borderColor: colors.cardBorder,
+                  borderRadius: 12,
+                  paddingVertical: 10,
+                  alignItems: 'center',
+                  marginRight: 10,
+                }}
+              >
+                <Ionicons name={t.icon as any} size={20} color={t.color} style={{ marginBottom: 4 }} />
+                <Text style={{ fontSize: 11, fontWeight: '700', color: '#ffffff' }}>{t.label}</Text>
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        }
         renderItem={({ item }) => (
-          <Card style={styles.card}>
+          <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.navigate('MemberDetails', { member: { ...item, branch: 'Main Branch — HQ', status: item.status.toUpperCase() } })}>
+            <Card style={styles.card}>
             <View style={styles.row}>
               <View style={styles.avatar}>
                 <Text style={styles.avatarText}>
@@ -95,6 +124,7 @@ export const TeamScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
               />
             </View>
           </Card>
+          </TouchableOpacity>
         )}
       />
 

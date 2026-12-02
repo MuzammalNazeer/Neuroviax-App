@@ -92,6 +92,30 @@ export const SubscriptionScreen: React.FC<{ navigation: any }> = ({ navigation }
           </View>
         </View>
 
+        <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
+          {[
+            { label: 'Details', route: 'SubscriptionDetails' },
+            { label: 'Invoices', route: 'BillingHistory' },
+            { label: 'Cards', route: 'BillingMethods' },
+          ].map((btn) => (
+            <TouchableOpacity
+              key={btn.route}
+              onPress={() => navigation.navigate(btn.route)}
+              style={{
+                flex: 1,
+                backgroundColor: colors.cardBg,
+                borderWidth: 1,
+                borderColor: colors.cardBorder,
+                borderRadius: 10,
+                paddingVertical: 10,
+                alignItems: 'center',
+              }}
+            >
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.primaryLight }}>{btn.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
         {PLANS.map((plan) => {
           const isCurrent = user?.plan === plan.id;
           return (

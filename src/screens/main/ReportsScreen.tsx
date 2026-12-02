@@ -49,6 +49,40 @@ export const ReportsScreen: React.FC<{ navigation: any }> = ({ navigation }) => 
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {/* Reports Hub */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
+          {[
+            { label: 'Sales', route: 'SalesReports', icon: 'bar-chart-outline', color: colors.primary },
+            { label: 'Inventory', route: 'InventoryReports', icon: 'cube-outline', color: colors.secondaryLight },
+            { label: 'Purchases', route: 'PurchaseReports', icon: 'cart-outline', color: '#f59e0b' },
+            { label: 'Expenses', route: 'ExpenseReports', icon: 'receipt-outline', color: '#f87171' },
+            { label: 'P & L', route: 'ProfitLossReports', icon: 'pie-chart-outline', color: '#10b981' },
+            { label: 'Tax', route: 'TaxReports', icon: 'calculator-outline', color: '#38bdf8' },
+            { label: 'Analytics', route: 'FinancialAnalytics', icon: 'analytics-outline', color: '#a78bfa' },
+            { label: 'Export', route: 'ExportReports', icon: 'download-outline', color: '#fbbf24' },
+          ].map((r) => (
+            <TouchableOpacity
+              key={r.route}
+              onPress={() => navigation.navigate(r.route)}
+              activeOpacity={0.8}
+              style={{
+                width: 82,
+                backgroundColor: colors.cardBg,
+                borderWidth: 1,
+                borderColor: colors.cardBorder,
+                borderRadius: 12,
+                paddingVertical: 10,
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 10,
+              }}
+            >
+              <Ionicons name={r.icon as any} size={20} color={r.color} style={{ marginBottom: 4 }} />
+              <Text style={{ fontSize: 11, fontWeight: '700', color: '#ffffff' }}>{r.label}</Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+
         {/* KPI Snapshot */}
         <Card style={styles.kpiCard} variant="glowing">
           <Text style={styles.kpiTitle}>Executive Summary ({period.toUpperCase()})</Text>

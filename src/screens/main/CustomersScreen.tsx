@@ -7,6 +7,7 @@ import {
   FlatList,
   TouchableOpacity,
   Linking,
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
@@ -21,67 +22,106 @@ export const CustomersScreen: React.FC<{ navigation: any }> = ({ navigation }) =
   return (
     <SafeAreaView style={styles.safeArea}>
       <Header
-        title="Enterprise CRM"
+        title="CRM Dashboard"
         subtitle={`${customers.length} Accounts Segmented`}
         showBack
         onBack={() => navigation.goBack()}
+        rightAction={{
+          icon: 'person-add-outline',
+          onPress: () => navigation.navigate('AddCustomer'),
+        }}
       />
 
       <FlatList
         data={customers}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
-        renderItem={({ item }) => (
-          <Card style={styles.card}>
-            <View style={styles.topRow}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.name}>{item.name}</Text>
-                <Text style={styles.email}>{item.email}</Text>
-              </View>
-              <Badge
-                label={item.segment}
-                variant={
-                  item.segment === 'VIP Champions'
-                    ? 'success'
-                    : item.segment === 'Loyal'
-                    ? 'info'
-                    : 'warning'
-                }
-              />
-            </View>
-
-            <View style={styles.statsRow}>
-              <View style={styles.statCol}>
-                <Text style={styles.statLabel}>Total Spend</Text>
-                <Text style={styles.statVal}>${item.totalSpent.toLocaleString()}</Text>
-              </View>
-              <View style={styles.statCol}>
-                <Text style={styles.statLabel}>Orders</Text>
-                <Text style={styles.statVal}>{item.ordersCount} completed</Text>
-              </View>
-              <View style={styles.statCol}>
-                <Text style={styles.statLabel}>Last Active</Text>
-                <Text style={styles.statVal}>{item.lastPurchase}</Text>
-              </View>
-            </View>
-
-            <View style={styles.actionRow}>
+        ListHeaderComponent={
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
+            {[
+              { label: 'Directory', route: 'CustomerDirectory', icon: 'people-outline', color: colors.primary },
+              { label: 'Add Cust.', route: 'AddCustomer', icon: 'person-add-outline', color: colors.secondaryLight },
+              { label: 'CLV', route: 'CustomerLifetimeValue', icon: 'trending-up-outline', color: '#10b981' },
+              { label: 'Activity', route: 'CustomerActivity', icon: 'pulse-outline', color: '#f59e0b' },
+              { label: 'Segments', route: 'CustomerSegments', icon: 'pie-chart-outline', color: '#38bdf8' },
+              { label: 'Campaigns', route: 'CustomerCampaigns', icon: 'megaphone-outline', color: '#a78bfa' },
+              { label: 'Feedback', route: 'CustomerFeedback', icon: 'chatbubble-outline', color: '#f472b6' },
+            ].map((tool) => (
               <TouchableOpacity
-                style={styles.contactBtn}
-                onPress={() => Linking.openURL(`tel:${item.phone}`)}
+                key={tool.route}
+                onPress={() => navigation.navigate(tool.route)}
+                activeOpacity={0.8}
+                style={{
+                  width: 84,
+                  backgroundColor: colors.cardBg,
+                  borderWidth: 1,
+                  borderColor: colors.cardBorder,
+                  borderRadius: 12,
+                  paddingVertical: 10,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginRight: 10,
+                }}
               >
-                <Ionicons name="call-outline" size={16} color={colors.primary} />
-                <Text style={styles.contactBtnText}>Call</Text>
+                <Ionicons name={tool.icon as any} size={20} color={tool.color} style={{ marginBottom: 4 }} />
+                <Text style={{ fontSize: 11, fontWeight: '700', color: '#ffffff' }}>{tool.label}</Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.contactBtn}
-                onPress={() => Linking.openURL(`mailto:${item.email}`)}
-              >
-                <Ionicons name="mail-outline" size={16} color={colors.secondaryLight} />
+            ))}
+          </ScrollView>
+        }
+        renderItem={({ item }) => (
+          <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.navigate('CustomerDetails', { customer: item })}>
+            <Card style={styles.card}>
+              <View style={styles.topRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.name}>{item.name}</Text>
+                  <Text style={styles.email}>{item.email}</Text>
+                </View>
+                <Badge
+                  label={item.segment}
+                  variant={
+                    item.segment === 'VIP Champions'
+                      ? 'success'
+                      : item.segment === 'Loyal'
+                      ? 'info'
+                      : 'warning'
+                  }
+                />
+              </View>
+
+              <View style={styles.statsRow}>
+                <View style={styles.statCol}>
+                  <Text style={styles.statLabel}>Total Spend</Text>
+                  <Text style={styles.statVal}>${item.totalSpent.toLocaleString()}</Text>
+                </View>
+                <View style={styles.statCol}>
+                  <Text style={styles.statLabel}>Orders</Text>
+                  <Text style={styles.statVal}>{item.ordersCount} completed</Text>
+                </View>
+                <View style={styles.statCol}>
+                  <Text style={styles.statLabel}>Last Active</Text>
+                  <Text style={styles.statVal}>{item.lastPurchase}</Text>
+                </View>
+              </View>
+
+              <View style={styles.actionRow}>
+                <TouchableOpacity
+                  style={styles.contactBtn}
+                  onPress={() => Linking.openURL(`tel:${item.phone}`)}
+                >
+                  <Ionicons name="call-outline" size={16} color={colors.primary} />
+                  <Text style={styles.contactBtnText}>Call</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.contactBtn}
+                  onPress={() => Linking.openURL(`mailto:${item.email}`)}
+                >
+                  <Ionicons name="mail-outline" size={16} color={colors.secondaryLight} />
                 <Text style={[styles.contactBtnText, { color: colors.secondaryLight }]}>Email</Text>
               </TouchableOpacity>
             </View>
           </Card>
+          </TouchableOpacity>
         )}
       />
     </SafeAreaView>

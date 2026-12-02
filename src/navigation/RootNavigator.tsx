@@ -106,6 +106,90 @@ import { PurchaseInvoiceScreen } from '../screens/procurement/PurchaseInvoiceScr
 import { PurchaseHistoryScreen } from '../screens/procurement/PurchaseHistoryScreen';
 import { ProcurementAnalyticsScreen } from '../screens/procurement/ProcurementAnalyticsScreen';
 
+// Payments & Finance Screens
+import { PaymentsDashboardScreen } from '../screens/finance/PaymentsDashboardScreen';
+import { PaymentTransactionsScreen } from '../screens/finance/PaymentTransactionsScreen';
+import { PaymentDetailsScreen } from '../screens/finance/PaymentDetailsScreen';
+import { PaymentMethodsScreen } from '../screens/finance/PaymentMethodsScreen';
+import { CashManagementScreen } from '../screens/finance/CashManagementScreen';
+import { BankAccountsScreen } from '../screens/finance/BankAccountsScreen';
+import { BankTransactionsScreen } from '../screens/finance/BankTransactionsScreen';
+import { PaymentReconciliationScreen } from '../screens/finance/PaymentReconciliationScreen';
+import { ExpenseDashboardScreen } from '../screens/finance/ExpenseDashboardScreen';
+import { AddExpenseScreen } from '../screens/finance/AddExpenseScreen';
+import { ExpenseDetailsScreen } from '../screens/finance/ExpenseDetailsScreen';
+import { ExpenseCategoriesScreen } from '../screens/finance/ExpenseCategoriesScreen';
+import { ExpenseHistoryScreen } from '../screens/finance/ExpenseHistoryScreen';
+import { CashFlowOverviewScreen } from '../screens/finance/CashFlowOverviewScreen';
+import { FinancialSummaryScreen } from '../screens/finance/FinancialSummaryScreen';
+
+// Customers & CRM Screens
+import { CustomerDirectoryScreen } from '../screens/crm/CustomerDirectoryScreen';
+import { AddCustomerScreen } from '../screens/crm/AddCustomerScreen';
+import { EditCustomerScreen } from '../screens/crm/EditCustomerScreen';
+import { CustomerDetailsScreen } from '../screens/crm/CustomerDetailsScreen';
+import { CustomerPurchaseHistoryScreen } from '../screens/crm/CustomerPurchaseHistoryScreen';
+import { CustomerLifetimeValueScreen } from '../screens/crm/CustomerLifetimeValueScreen';
+import { CustomerActivityScreen } from '../screens/crm/CustomerActivityScreen';
+import { CustomerSegmentsScreen } from '../screens/crm/CustomerSegmentsScreen';
+import { CustomerCampaignsScreen } from '../screens/crm/CustomerCampaignsScreen';
+import { CustomerFeedbackScreen } from '../screens/crm/CustomerFeedbackScreen';
+
+// Suppliers & Vendors Screens
+import { SupplierDirectoryScreen } from '../screens/suppliers/SupplierDirectoryScreen';
+import { AddSupplierScreen } from '../screens/suppliers/AddSupplierScreen';
+import { EditSupplierScreen } from '../screens/suppliers/EditSupplierScreen';
+import { SupplierDetailsScreen } from '../screens/suppliers/SupplierDetailsScreen';
+import { SupplierPerformanceScreen } from '../screens/suppliers/SupplierPerformanceScreen';
+import { SupplierPurchaseHistoryScreen } from '../screens/suppliers/SupplierPurchaseHistoryScreen';
+import { SupplierPaymentHistoryScreen } from '../screens/suppliers/SupplierPaymentHistoryScreen';
+import { SupplierSLAMonitoringScreen } from '../screens/suppliers/SupplierSLAMonitoringScreen';
+
+// AI & ML Intelligence Screens
+import { AICommandCenterScreen } from '../screens/ai/AICommandCenterScreen';
+import { AIAssistantsDirectoryScreen } from '../screens/ai/AIAssistantsDirectoryScreen';
+import { SalesCopilotScreen } from '../screens/ai/SalesCopilotScreen';
+import { ProcurementCopilotScreen } from '../screens/ai/ProcurementCopilotScreen';
+import { InventoryCopilotScreen } from '../screens/ai/InventoryCopilotScreen';
+import { MarketingCopilotScreen } from '../screens/ai/MarketingCopilotScreen';
+import { SupportCopilotScreen } from '../screens/ai/SupportCopilotScreen';
+import { FinanceCopilotScreen } from '../screens/ai/FinanceCopilotScreen';
+import { AIConversationHistoryScreen } from '../screens/ai/AIConversationHistoryScreen';
+import { DemandForecastingScreen } from '../screens/ai/DemandForecastingScreen';
+import { EOQCalculatorScreen } from '../screens/ai/EOQCalculatorScreen';
+import { ProductRecommendationsScreen } from '../screens/ai/ProductRecommendationsScreen';
+import { FrequentlyBoughtTogetherScreen } from '../screens/ai/FrequentlyBoughtTogetherScreen';
+import { AnomalyDetectionScreen } from '../screens/ai/AnomalyDetectionScreen';
+import { CashFlowPredictionScreen } from '../screens/ai/CashFlowPredictionScreen';
+import { AISegmentationScreen } from '../screens/ai/AISegmentationScreen';
+import { CustomerPersonaDetailsScreen } from '../screens/ai/CustomerPersonaDetailsScreen';
+import { AIRecommendationsApprovalScreen } from '../screens/ai/AIRecommendationsApprovalScreen';
+import { AIActionHistoryScreen } from '../screens/ai/AIActionHistoryScreen';
+
+// Reports & Analytics Screens
+import { SalesReportsScreen } from '../screens/reports/SalesReportsScreen';
+import { InventoryReportsScreen } from '../screens/reports/InventoryReportsScreen';
+import { PurchaseReportsScreen } from '../screens/reports/PurchaseReportsScreen';
+import { ExpenseReportsScreen } from '../screens/reports/ExpenseReportsScreen';
+import { ProfitLossReportsScreen } from '../screens/reports/ProfitLossReportsScreen';
+import { TaxReportsScreen } from '../screens/reports/TaxReportsScreen';
+import { FinancialAnalyticsScreen } from '../screens/reports/FinancialAnalyticsScreen';
+import { ExportReportsScreen } from '../screens/reports/ExportReportsScreen';
+
+// Team, Settings & Subscription Screens
+import { TeamMembersScreen } from '../screens/settings/TeamMembersScreen';
+import { InviteTeamMemberScreen } from '../screens/settings/InviteTeamMemberScreen';
+import { MemberDetailsScreen } from '../screens/settings/MemberDetailsScreen';
+import { RolesPermissionsScreen } from '../screens/settings/RolesPermissionsScreen';
+import { BusinessSettingsScreen } from '../screens/settings/BusinessSettingsScreen';
+import { BranchSettingsScreen } from '../screens/settings/BranchSettingsScreen';
+import { EditProfileScreen } from '../screens/settings/EditProfileScreen';
+import { SecuritySettingsScreen } from '../screens/settings/SecuritySettingsScreen';
+import { ChangePasswordScreen } from '../screens/settings/ChangePasswordScreen';
+import { SubscriptionDetailsScreen } from '../screens/settings/SubscriptionDetailsScreen';
+import { BillingHistoryScreen } from '../screens/settings/BillingHistoryScreen';
+import { BillingMethodsScreen } from '../screens/settings/BillingMethodsScreen';
+
 const Stack = createNativeStackNavigator();
 
 export const RootNavigator: React.FC = () => {
@@ -222,6 +306,90 @@ export const RootNavigator: React.FC = () => {
       <Stack.Screen name="PurchaseInvoice" component={PurchaseInvoiceScreen} />
       <Stack.Screen name="PurchaseHistory" component={PurchaseHistoryScreen} />
       <Stack.Screen name="ProcurementAnalytics" component={ProcurementAnalyticsScreen} />
+
+      {/* Payments & Finance */}
+      <Stack.Screen name="PaymentsDashboard" component={PaymentsDashboardScreen} />
+      <Stack.Screen name="PaymentTransactions" component={PaymentTransactionsScreen} />
+      <Stack.Screen name="PaymentDetails" component={PaymentDetailsScreen} />
+      <Stack.Screen name="PaymentMethods" component={PaymentMethodsScreen} />
+      <Stack.Screen name="CashManagement" component={CashManagementScreen} />
+      <Stack.Screen name="BankAccounts" component={BankAccountsScreen} />
+      <Stack.Screen name="BankTransactions" component={BankTransactionsScreen} />
+      <Stack.Screen name="PaymentReconciliation" component={PaymentReconciliationScreen} />
+      <Stack.Screen name="ExpenseDashboard" component={ExpenseDashboardScreen} />
+      <Stack.Screen name="AddExpense" component={AddExpenseScreen} />
+      <Stack.Screen name="ExpenseDetails" component={ExpenseDetailsScreen} />
+      <Stack.Screen name="ExpenseCategories" component={ExpenseCategoriesScreen} />
+      <Stack.Screen name="ExpenseHistory" component={ExpenseHistoryScreen} />
+      <Stack.Screen name="CashFlowOverview" component={CashFlowOverviewScreen} />
+      <Stack.Screen name="FinancialSummary" component={FinancialSummaryScreen} />
+
+      {/* Customers & CRM */}
+      <Stack.Screen name="CustomerDirectory" component={CustomerDirectoryScreen} />
+      <Stack.Screen name="AddCustomer" component={AddCustomerScreen} />
+      <Stack.Screen name="EditCustomer" component={EditCustomerScreen} />
+      <Stack.Screen name="CustomerDetails" component={CustomerDetailsScreen} />
+      <Stack.Screen name="CustomerPurchaseHistory" component={CustomerPurchaseHistoryScreen} />
+      <Stack.Screen name="CustomerLifetimeValue" component={CustomerLifetimeValueScreen} />
+      <Stack.Screen name="CustomerActivity" component={CustomerActivityScreen} />
+      <Stack.Screen name="CustomerSegments" component={CustomerSegmentsScreen} />
+      <Stack.Screen name="CustomerCampaigns" component={CustomerCampaignsScreen} />
+      <Stack.Screen name="CustomerFeedback" component={CustomerFeedbackScreen} />
+
+      {/* Suppliers & Vendors */}
+      <Stack.Screen name="SupplierDirectory" component={SupplierDirectoryScreen} />
+      <Stack.Screen name="AddSupplier" component={AddSupplierScreen} />
+      <Stack.Screen name="EditSupplier" component={EditSupplierScreen} />
+      <Stack.Screen name="SupplierDetails" component={SupplierDetailsScreen} />
+      <Stack.Screen name="SupplierPerformance" component={SupplierPerformanceScreen} />
+      <Stack.Screen name="SupplierPurchaseHistory" component={SupplierPurchaseHistoryScreen} />
+      <Stack.Screen name="SupplierPaymentHistory" component={SupplierPaymentHistoryScreen} />
+      <Stack.Screen name="SupplierSLAMonitoring" component={SupplierSLAMonitoringScreen} />
+
+      {/* AI & ML Intelligence */}
+      <Stack.Screen name="AICommandCenter" component={AICommandCenterScreen} />
+      <Stack.Screen name="AIAssistantsDirectory" component={AIAssistantsDirectoryScreen} />
+      <Stack.Screen name="SalesCopilot" component={SalesCopilotScreen} />
+      <Stack.Screen name="ProcurementCopilot" component={ProcurementCopilotScreen} />
+      <Stack.Screen name="InventoryCopilot" component={InventoryCopilotScreen} />
+      <Stack.Screen name="MarketingCopilot" component={MarketingCopilotScreen} />
+      <Stack.Screen name="SupportCopilot" component={SupportCopilotScreen} />
+      <Stack.Screen name="FinanceCopilot" component={FinanceCopilotScreen} />
+      <Stack.Screen name="AIConversationHistory" component={AIConversationHistoryScreen} />
+      <Stack.Screen name="DemandForecasting" component={DemandForecastingScreen} />
+      <Stack.Screen name="EOQCalculator" component={EOQCalculatorScreen} />
+      <Stack.Screen name="ProductRecommendations" component={ProductRecommendationsScreen} />
+      <Stack.Screen name="FrequentlyBoughtTogether" component={FrequentlyBoughtTogetherScreen} />
+      <Stack.Screen name="AnomalyDetection" component={AnomalyDetectionScreen} />
+      <Stack.Screen name="CashFlowPrediction" component={CashFlowPredictionScreen} />
+      <Stack.Screen name="AISegmentation" component={AISegmentationScreen} />
+      <Stack.Screen name="CustomerPersonaDetails" component={CustomerPersonaDetailsScreen} />
+      <Stack.Screen name="AIRecommendationsApproval" component={AIRecommendationsApprovalScreen} />
+      <Stack.Screen name="AIActionHistory" component={AIActionHistoryScreen} />
+
+      {/* Reports & Analytics */}
+      <Stack.Screen name="SalesReports" component={SalesReportsScreen} />
+      <Stack.Screen name="InventoryReports" component={InventoryReportsScreen} />
+      <Stack.Screen name="PurchaseReports" component={PurchaseReportsScreen} />
+      <Stack.Screen name="ExpenseReports" component={ExpenseReportsScreen} />
+      <Stack.Screen name="ProfitLossReports" component={ProfitLossReportsScreen} />
+      <Stack.Screen name="TaxReports" component={TaxReportsScreen} />
+      <Stack.Screen name="FinancialAnalytics" component={FinancialAnalyticsScreen} />
+      <Stack.Screen name="ExportReports" component={ExportReportsScreen} />
+
+      {/* Team, Settings & Subscription */}
+      <Stack.Screen name="TeamMembers" component={TeamMembersScreen} />
+      <Stack.Screen name="InviteTeamMember" component={InviteTeamMemberScreen} />
+      <Stack.Screen name="MemberDetails" component={MemberDetailsScreen} />
+      <Stack.Screen name="RolesPermissions" component={RolesPermissionsScreen} />
+      <Stack.Screen name="BusinessSettings" component={BusinessSettingsScreen} />
+      <Stack.Screen name="BranchSettings" component={BranchSettingsScreen} />
+      <Stack.Screen name="EditProfile" component={EditProfileScreen} />
+      <Stack.Screen name="SecuritySettings" component={SecuritySettingsScreen} />
+      <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+      <Stack.Screen name="SubscriptionDetails" component={SubscriptionDetailsScreen} />
+      <Stack.Screen name="BillingHistory" component={BillingHistoryScreen} />
+      <Stack.Screen name="BillingMethods" component={BillingMethodsScreen} />
     </Stack.Navigator>
   );
 };
