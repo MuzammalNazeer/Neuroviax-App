@@ -32,9 +32,15 @@ Splash Screen ──▶ Welcome Screen ──▶ Onboarding (3 Pillars) ──�
 - **Inventory Management (15 Screens)**: Inventory Dashboard, Stock Overview, Stock Details, Movements, Adjustments, Add/Remove Stock, Stock Transfer, Branch Stock, Low Stock & Out-of-Stock Alerts, Stock Replenishment, Batch Tracking, Inventory Audit, and Physical Stock Count.
 - **POS & Sales Management (21 Screens)**: POS Dashboard, Product Search, Category Selection, POS Barcode Scanner, Shopping Cart, Edit Cart Item, Apply Discount, Tax Configuration, Customer Selection, Checkout, Payment Selection & Processing, Order Confirmation, Digital Receipt, Sales Dashboard, Sales Orders & Details, Status Tracking, Cancel Order, Return & Refund, and Sales History.
 - **Purchase & Procurement (10 Screens)**: Procurement Dashboard, Purchase Orders, Create/Edit/Details PO, Supplier Selection, Goods Receiving (GRN), Purchase Invoice, Purchase History, and Procurement Analytics.
+- **Payments & Finance (16 Screens)**: Finance Dashboard, Payments Dashboard, Payment Transactions & Details, Payment Methods, Cash Management, Bank Accounts & Transactions, Payment Reconciliation, Expense Dashboard, Add/Details/Categories/History Expense, Cash Flow Overview, and Financial Summary.
+- **Customers & CRM (11 Screens)**: CRM Dashboard, Customer Directory, Add/Edit/Details Customer, Customer Purchase History, Customer Lifetime Value (CLV), Customer Activity, Customer Segments, Customer Campaigns, and Customer Feedback.
+- **Suppliers & Vendors (9 Screens)**: Supplier Dashboard, Supplier Directory, Add/Edit/Details Supplier, Supplier Performance, Supplier Purchase History, Supplier Payment History, and Supplier SLA Monitoring.
+- **AI & Machine Learning Intelligence (20 Screens)**: AI Command Center, AI Assistants Directory, 6 Domain Copilots (Sales, Procurement, Inventory, Marketing, Support, Finance), AI Chatboard (`AICopilotScreen`), AI Conversation History, Demand Forecasting Dashboard, EOQ Calculator, Product Recommendations, Frequently Bought Together, Anomaly Detection & Fraud Shield, Cash Flow Prediction, Customer Segmentation & Persona Details, AI Recommendations Approval, and AI Action Execution History.
+- **Reports & Analytics (9 Screens)**: Reports Dashboard, Sales Reports, Inventory Reports, Purchase Reports, Expense Reports, Profit & Loss Reports, Tax Reports, Financial Analytics, and Export Reports.
+- **Team, Settings & Subscription (15 Screens)**: Team Dashboard, Team Members, Invite Team Member, Member Details, Roles & Permissions, Business Settings, Branch Settings, Profile Settings, Edit Profile, Security Settings, Change Password, Subscription Plans, Subscription Details, Billing History, and Payment & Billing Methods.
 - **Super Admin Cockpit (`AdminDashboardScreen`)**: Live MongoDB platform metrics, pull-to-refresh, **Registered Users** directory, and **Enterprise Businesses** list.
 - **AI & ML Engines**: Google Gemini Copilot, Hybrid Isolation Forest Anomaly Detection, K-Means Customer Segmentation (RFM), and Sentiment/Intent Analysis.
-- **Full ERP Modules**: Finance, Customers, Suppliers, Reports, Team RBAC, Integrations (Shopify, WooCommerce, Stripe, WhatsApp), Subscriptions, and Profile Settings (with consistent `←` Back navigation across all screens).
+- **Integrations**: Shopify, WooCommerce, Stripe, and WhatsApp (with consistent `←` Back navigation across all screens).
 
 ---
 
@@ -106,9 +112,34 @@ Neuroviax-App/
 │       │        ShoppingCart, EditCartItem, ApplyDiscount, TaxConfiguration, CustomerSelection,
 │       │        Checkout, PaymentSelection, PaymentProcessing, OrderConfirmation, DigitalReceipt,
 │       │        SalesDashboard, SalesOrderDetails, OrderStatusTracking, CancelOrder, ReturnRefund, SalesHistory)
-│       └── procurement/                     # 🚚 10 Dedicated Purchase & Procurement Screens
-│           └── (ProcurementDashboard, PurchaseOrders, Create/Edit/DetailsPurchaseOrder,
-│                SupplierSelection, GoodsReceiving, PurchaseInvoice, PurchaseHistory, ProcurementAnalytics)
+│       ├── procurement/                     # 🚚 10 Dedicated Purchase & Procurement Screens
+│       │   └── (ProcurementDashboard, PurchaseOrders, Create/Edit/DetailsPurchaseOrder,
+│       │        SupplierSelection, GoodsReceiving, PurchaseInvoice, PurchaseHistory, ProcurementAnalytics)
+│       ├── finance/                         # 💳 15 Dedicated Payments & Finance Screens
+│       │   └── (PaymentsDashboard, PaymentTransactions, PaymentDetails, PaymentMethods,
+│       │        CashManagement, BankAccounts, BankTransactions, PaymentReconciliation,
+│       │        ExpenseDashboard, AddExpense, ExpenseDetails, ExpenseCategories,
+│       │        ExpenseHistory, CashFlowOverview, FinancialSummary)
+│       ├── crm/                             # 👥 10 Dedicated Customers & CRM Screens
+│       │   └── (CustomerDirectory, Add/Edit/DetailsCustomer, CustomerPurchaseHistory,
+│       │        CustomerLifetimeValue, CustomerActivity, CustomerSegments,
+│       │        CustomerCampaigns, CustomerFeedback)
+│       ├── suppliers/                       # 🏢 8 Dedicated Suppliers & Vendors Screens
+│       │   └── (SupplierDirectory, Add/Edit/DetailsSupplier, SupplierPerformance,
+│       │        SupplierPurchaseHistory, SupplierPaymentHistory, SupplierSLAMonitoring)
+│       ├── ai/                              # 🤖 19 Dedicated AI & ML Intelligence Screens + DomainCopilotView
+│       │   └── (AICommandCenter, AIAssistantsDirectory, Sales/Procurement/Inventory/Marketing/
+│       │        Support/FinanceCopilot, AIConversationHistory, DemandForecasting, EOQCalculator,
+│       │        ProductRecommendations, FrequentlyBoughtTogether, AnomalyDetection,
+│       │        CashFlowPrediction, AISegmentation, CustomerPersonaDetails,
+│       │        AIRecommendationsApproval, AIActionHistory)
+│       ├── reports/                         # 📊 8 Dedicated Reports & Analytics Screens + ReportTemplateView
+│       │   └── (SalesReports, InventoryReports, PurchaseReports, ExpenseReports,
+│       │        ProfitLossReports, TaxReports, FinancialAnalytics, ExportReports)
+│       └── settings/                        # ⚙️ 12 Dedicated Team, Settings & Subscription Screens
+│           └── (TeamMembers, InviteTeamMember, MemberDetails, RolesPermissions,
+│                BusinessSettings, BranchSettings, EditProfile, SecuritySettings,
+│                ChangePassword, SubscriptionDetails, BillingHistory, BillingMethods)
 ├── backend/                         # 🚀 Node.js / Express API & MongoDB Service
 │   ├── config/                      # MongoDB connection & Passport OAuth config
 │   ├── controllers/                 # Auth, Admin, AI, Gemini, Orders, Products, Payments, etc.
